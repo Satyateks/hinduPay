@@ -1,128 +1,144 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../../../core/widgets/app_img.dart';
+import '../../../astrologer/presentation/bloc/astrologer_bloc.dart';
+import '../../../astrologer/presentation/bloc/astrologer_event.dart';
 import '../../domain/entities/pandit.dart';
 import '../bloc/pandit_bloc.dart';
 import '../bloc/pandit_state.dart';
+import '../widgets/panditSearchHeader.dart';
 
-class PanditsPage extends StatelessWidget {
+class PanditsPage extends StatefulWidget {
   const PanditsPage({super.key});
 
+  @override
+  State<PanditsPage> createState() => _PanditsPageState();
+}
+
+class _PanditsPageState extends State<PanditsPage> {
+  final TextEditingController _searchController = TextEditingController();
+  late final stt.SpeechToText _speech;
+  bool _isListening = false;
+  
+
+   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _toggleListening() async {
+    try {
+      if (_speech.isListening) {
+        await _speech.stop();
+        return;
+      }
+
+      final available = await _speech.initialize();
+      if (!available) return;
+
+      await _speech.listen(
+        localeId: 'en_IN',
+        onResult: (result) {
+          if (!mounted) return;
+          final words = result.recognizedWords;
+          setState(() {
+            _searchController.value = TextEditingValue(text: words,
+              selection: TextSelection.collapsed(offset: words.length),
+            );
+          });
+          context.read<AstrologerBloc>().add(SearchAstrologers(words));
+        },
+      );
+    } catch (_) {
+      // Ignore speech failures gracefully.
+    }
+  }
+
+ 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSearchHeader(context),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 4, 16, 10),
-              child: Text(
-                'Book Pandit Ji',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF1E1E1E),
-                ),
-              ),
-            ),
-            Expanded(
-              child: BlocBuilder<PanditBloc, PanditState>(
-                builder: (context, state) {
-                  if (state.status == PanditStatus.loading) {
-                    return const Center(
-                      child: CircularProgressIndicator(color: Color(0xFFFF6B00)),
-                    );
-                  }
-                  if (state.services.isEmpty &&
-                      state.status == PanditStatus.loaded) {
-                    return const Center(
-                      child: Text('No Pooja services available'),
-                    );
-                  }
-
-                  return GridView.builder(
-                    padding: const EdgeInsets.fromLTRB(14, 0, 14, 100),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 14,
-                      childAspectRatio: 0.56,
-                    ),
-                    itemCount: state.services.length,
-                    itemBuilder: (context, index) {
-                      return _PoojaServiceCard(
-                        service: state.services[index],
-                        onBookNow: () {
-                          context.push(
-                            '/main/pandits/booking',
-                            extra: state.services[index],
-                          );
-                        },
-                      );
+      body: Container(
+          decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0.0, 0.14, 0.30, 1.0],
+            colors: [
+              Color(0xFFF36B21),Color(0xFFF79458),
+              Color(0xFFFFF5EA),Color(0xFFFFFDF9),
+            ],
+          ),
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _searchController,
+                builder: (context, _, _) {
+                  return Panditsearchheader(
+                    controller: _searchController,
+                    isListening: _isListening,
+                    onChanged: (query) {
+                      context.read<AstrologerBloc>().add(SearchAstrologers(query));
                     },
+                    onMicTap: _toggleListening,
+                    onClearTap: () {_searchController.clear();
+                      context.read<AstrologerBloc>().add(const SearchAstrologers(''));
+                    },
+                    onProfileTap: () => context.push('/main/profile'),
                   );
                 },
+              ),              
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 2, 16, 12),
+                child: Text(
+                  'Book Pandit Ji',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF1E1E1E),
+                  ),
+                ),
               ),
-            ),
-          ],
+              Expanded(
+                child: BlocBuilder<PanditBloc, PanditState>(
+                  builder: (context, state) {
+                    if (state.status == PanditStatus.loading) return const Center(child: CircularProgressIndicator(color: Color(0xFFFF6B00)));
+                    if (state.services.isEmpty &&state.status == PanditStatus.loaded) return const Center(child: Text('No Pooja services available'));
+                    
+        
+                    return GridView.builder(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 100),
+                      gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 11,
+                        mainAxisSpacing: 14,
+                        childAspectRatio: 0.56,
+                      ),
+                      itemCount: state.services.length,
+                      itemBuilder: (context, index) {
+                        return _PoojaServiceCard(
+                          service: state.services[index],
+                          onBookNow: () => context.push('/main/pandits/booking',extra: state.services[index]));
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildSearchHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Container(
-              height: 44,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFE0E0E0)),
-              ),
-              child: const Row(
-                children: [
-                  Icon(Icons.search, size: 20, color: Color(0xFF9E9E9E)),
-                  SizedBox(width: 8),
-                  Text(
-                    'Search',
-                    style: TextStyle(color: Color(0xFF9E9E9E), fontSize: 14),
-                  ),
-                  Spacer(),
-                  Icon(Icons.mic_none, size: 20, color: Color(0xFF9E9E9E)),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: const Color(0xFFF5F5F5),
-              border: Border.all(color: const Color(0xFFE0E0E0)),
-            ),
-            child: const Icon(
-              Icons.person_outline,
-              size: 22,
-              color: Color(0xFF757575),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 // ========================================================================
@@ -141,14 +157,11 @@ class _PoojaServiceCard extends StatelessWidget {
     switch (visualKind) {
       case 'rahu_ketu':
       case 'rudrabhishek':
-      case 'satyanarayan':
-        return AppImg.panditjiImg;
+      case 'satyanarayan': return AppImg.panditjiImg;
       case 'saraswati':
       case 'navgrah':
-      case 'griha_pravesh':
-        return AppImg.pandirmanImg;
-      default:
-        return AppImg.poojaAnushthanImg;
+      case 'griha_pravesh': return AppImg.pandirmanImg;
+      default: return AppImg.poojaAnushthanImg;
     }
   }
 
@@ -172,116 +185,114 @@ class _PoojaServiceCard extends StatelessWidget {
         children: [
           // Service image
           ClipRRect(
-            borderRadius:
-                const BorderRadius.vertical(top: Radius.circular(12)),
+            borderRadius:const BorderRadius.vertical(top: Radius.circular(12)),
             child: SizedBox(
-              height: 115,
+              height: 121,
               width: double.infinity,
               child: Image.asset(
                 _getServiceImage(service.visualKind),
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
                   color: const Color(0xFFFFF3E0),
-                  child: const Icon(Icons.temple_hindu,
-                      size: 40, color: _accentOrange),
+                  child: const Icon(Icons.temple_hindu,size: 40, color: _accentOrange),
                 ),
               ),
             ),
           ),
 
           // Details
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Price + rating row
-                  Row(
-                    children: [
-                      Text(
-                        _fmt(service.price),
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF1E1E1E),
-                        ),
-                      ),
-                      const Spacer(),
-                      const Icon(Icons.star,
-                          size: 13, color: _accentOrange),
-                      Text(
-                        service.rating.toStringAsFixed(1),
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  // Original price + review count
-                  Row(
-                    children: [
-                      Text(
-                        _fmt(service.originalPrice),
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFF9E9E9E),
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        '(${service.reviewCountLabel})',
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: Color(0xFF9E9E9E),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-
-                  // Title (2 lines)
-                  Text(
-                    service.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF1E1E1E),
-                      height: 1.3,
-                    ),
-                  ),
-
-                  const Spacer(),
-
-                  // Book Now button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 32,
-                    child: ElevatedButton(
-                      onPressed: onBookNow,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: _accentOrange,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        padding: EdgeInsets.zero,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                      ),
-                      child: const Text(
-                        'Book Now',
-                        style: TextStyle(
-                            fontSize: 13, fontWeight: FontWeight.w600),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Price + rating row
+                Row(
+                  children: [
+                    Text(
+                      _fmt(service.price),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF1E1E1E),
                       ),
                     ),
+                    const Spacer(),
+                    const Icon(Icons.star,
+                        size: 13, color: _accentOrange),
+                    Text(
+                      service.rating.toStringAsFixed(1),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+          
+                // Original price + review count
+                Row(
+                  children: [
+                    Text(
+                      _fmt(service.originalPrice),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF9E9E9E),
+                        decoration: TextDecoration.lineThrough,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '(${service.reviewCountLabel})',
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Color(0xFF9E9E9E),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 7),
+          
+                // Title (2 lines)
+                Text(
+                  service.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: 'SF Pro',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    height: 1.3,
+                    letterSpacing: 0,
+                    color: Color(0xFF1E1E1E),
                   ),
-                ],
-              ),
+                ),
+          
+                // const Spacer(),
+                const SizedBox(height: 21),
+          
+                // Book Now button
+                SizedBox(
+                  width: double.infinity,
+                  height: 32,
+                  child: ElevatedButton(
+                    onPressed: onBookNow,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _accentOrange,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: EdgeInsets.zero,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    child: const Text('Book Now',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -303,3 +314,6 @@ class _PoojaServiceCard extends StatelessWidget {
     return '₹$buffer,$lastThree';
   }
 }
+
+
+
