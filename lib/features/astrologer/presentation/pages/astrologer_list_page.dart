@@ -66,8 +66,7 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
           if (!mounted) return;
           final words = result.recognizedWords;
           setState(() {
-            _searchController.value = TextEditingValue(
-              text: words,
+            _searchController.value = TextEditingValue(text: words,
               selection: TextSelection.collapsed(offset: words.length),
             );
           });
@@ -117,15 +116,12 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
                     controller: _searchController,
                     isListening: _isListening,
                     onChanged: (query) {
-                      context.read<AstrologerBloc>().add(
-                        SearchAstrologers(query));
+                      context.read<AstrologerBloc>().add(SearchAstrologers(query));
                     },
                     onMicTap: _toggleListening,
                     onClearTap: () {
                       _searchController.clear();
-                      context.read<AstrologerBloc>().add(
-                        const SearchAstrologers(''),
-                      );
+                      context.read<AstrologerBloc>().add(const SearchAstrologers(''));
                     },
                     onProfileTap: () => context.push('/main/profile'),
                   );
@@ -138,8 +134,7 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
                     const Expanded(
                       child: Text(
                         'Astrologer Consultation',
-                        style: TextStyle(
-                          fontSize: 19,
+                        style: TextStyle(fontSize: 19,
                           fontWeight: FontWeight.w700,
                           color: Color(0xFF1E1E1E),
                           letterSpacing: -0.2,
@@ -157,24 +152,20 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
                         decoration: BoxDecoration(
                           color: const Color(0xFFF3E8FF),
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
+                          border: Border.all(width: 1,
                             color: const Color(0xFFD8B4FE),
-                            width: 1,
                           ),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
+                            Icon(size: 14,
                               Icons.auto_awesome_rounded,
-                              size: 14,
                               color: Color(0xFF9333EA),
                             ),
                             SizedBox(width: 5),
-                            Text(
-                              'Horoscope',
-                              style: TextStyle(
-                                fontSize: 12,
+                            Text('Horoscope',
+                              style: TextStyle(fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF7E22CE),
                               ),
@@ -195,9 +186,7 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
                     categories: state.categories,
                     selectedCategory: state.selectedCategory,
                     onCategorySelected: (category) {
-                      context.read<AstrologerBloc>().add(
-                        SelectAstrologerCategory(category),
-                      );
+                      context.read<AstrologerBloc>().add(SelectAstrologerCategory(category));
                     },
                   );
                 },
@@ -206,13 +195,8 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
               Expanded(
                 child: BlocBuilder<AstrologerBloc, AstrologerState>(
                   builder: (context, state) {
-                    if (state.status == AstrologerStatus.loading ||
-                        state.status == AstrologerStatus.initial) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFFF36B21),
-                        ),
-                      );
+                    if (state.status == AstrologerStatus.loading || state.status == AstrologerStatus.initial) {
+                      return const Center(child: CircularProgressIndicator(color: Color(0xFFF36B21)));
                     }
 
                     if (state.status == AstrologerStatus.failure &&
@@ -223,22 +207,18 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              const Icon(size: 42,
                                 Icons.error_outline_rounded,
-                                size: 42,
                                 color: Color(0xFFF36B21),
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                state.errorMessage ??
-                                    'Unable to load astrologers',
+                                state.errorMessage ?? 'Unable to load astrologers',
                                 textAlign: TextAlign.center,
                               ),
                               const SizedBox(height: 14),
                               ElevatedButton(
-                                onPressed: () => context
-                                    .read<AstrologerBloc>()
-                                    .add(const LoadAstrologers()),
+                                onPressed: () => context.read<AstrologerBloc>().add(const LoadAstrologers()),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFFF36B21),
                                   minimumSize: const Size(120, 40),
@@ -294,9 +274,7 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
                     return RefreshIndicator(
                       color: const Color(0xFFF36B21),
                       onRefresh: () async {
-                        context.read<AstrologerBloc>().add(
-                          const LoadAstrologers(),
-                        );
+                        context.read<AstrologerBloc>().add(const LoadAstrologers());
                       },
                       child: ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(
@@ -311,9 +289,7 @@ class _AstrologerListPageState extends State<AstrologerListPage> {
                             astrologer: astrologer,
                             onTap: () => _openProfile(astrologer),
                             onFavoriteTap: () {
-                              context.read<AstrologerBloc>().add(
-                                ToggleFavoriteAstrologer(astrologer.id),
-                              );
+                              context.read<AstrologerBloc>().add(ToggleFavoriteAstrologer(astrologer.id));
                             },
                             onCallTap: () => showConsultationActionSheet(
                               context,
