@@ -41,51 +41,60 @@ class PanditBookingPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Mode of Service
-                        const Text('Mode of Service',
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: _dark)),
+                        const Text(
+                          'Mode of Service',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: _dark,
+                          ),
+                        ),
                         const SizedBox(height: 10),
                         _ModeOfServiceRow(
                           selectedMode: state.serviceMode,
-                          onSelected: (mode) => context
-                              .read<PanditBloc>()
-                              .add(SelectServiceModeEvent(mode)),
+                          onSelected: (mode) => context.read<PanditBloc>().add(
+                            SelectServiceModeEvent(mode),
+                          ),
                         ),
 
                         const SizedBox(height: 24),
 
                         // Select Date
-                        const Text('Select Date',
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: _dark)),
+                        const Text(
+                          'Select Date',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: _dark,
+                          ),
+                        ),
                         const SizedBox(height: 10),
                         _DateChipRow(
                           dates: state.dateOptions,
                           selectedIndex: state.selectedDateIndex,
-                          onSelected: (i) => context
-                              .read<PanditBloc>()
-                              .add(SelectBookingDateEvent(i)),
+                          onSelected: (i) => context.read<PanditBloc>().add(
+                            SelectBookingDateEvent(i),
+                          ),
                         ),
 
                         const SizedBox(height: 24),
 
                         // Select Time
-                        const Text('Select Time',
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: _dark)),
+                        const Text(
+                          'Select Time',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: _dark,
+                          ),
+                        ),
                         const SizedBox(height: 10),
                         _TimeSlotGrid(
                           slots: state.timeSlots,
                           selectedId: state.selectedTimeSlotId,
-                          onSelected: (id) => context
-                              .read<PanditBloc>()
-                              .add(SelectTimeSlotEvent(id)),
+                          onSelected: (id) => context.read<PanditBloc>().add(
+                            SelectTimeSlotEvent(id),
+                          ),
                         ),
 
                         const SizedBox(height: 28),
@@ -95,26 +104,29 @@ class PanditBookingPage extends StatelessWidget {
                           child: Switch(
                             value: state.includeSamagri,
                             activeThumbColor: const Color(0xFF4CAF50),
-                            onChanged: (_) => context
-                                .read<PanditBloc>()
-                                .add(const ToggleIncludeSamagriEvent()),
+                            onChanged: (_) => context.read<PanditBloc>().add(
+                              const ToggleIncludeSamagriEvent(),
+                            ),
                           ),
                         ),
 
                         const SizedBox(height: 20),
 
                         // Payment mode
-                        const Text('Select your preferred Payment Mode',
-                            style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: _dark)),
+                        const Text(
+                          'Select your preferred Payment Mode',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: _dark,
+                          ),
+                        ),
                         const SizedBox(height: 10),
                         _PaymentModeSection(
                           selected: state.paymentMode,
-                          onSelected: (m) => context
-                              .read<PanditBloc>()
-                              .add(SelectPaymentModeEvent(m)),
+                          onSelected: (m) => context.read<PanditBloc>().add(
+                            SelectPaymentModeEvent(m),
+                          ),
                         ),
                       ],
                     ),
@@ -130,14 +142,17 @@ class PanditBookingPage extends StatelessWidget {
                   total: state.totalPayable,
                   onPlaceOrder: () {
                     // Navigate to cart page with booking data
-                    context.push('/main/pandits/cart', extra: {
-                      'service': service,
-                      'serviceMode': state.serviceMode,
-                      'dateIndex': state.selectedDateIndex,
-                      'timeSlotId': state.selectedTimeSlotId,
-                      'paymentMode': state.paymentMode,
-                      'includeSamagri': state.includeSamagri,
-                    });
+                    context.push(
+                      '/main/pandits/cart',
+                      extra: {
+                        'service': service,
+                        'serviceMode': state.serviceMode,
+                        'dateIndex': state.selectedDateIndex,
+                        'timeSlotId': state.selectedTimeSlotId,
+                        'paymentMode': state.paymentMode,
+                        'includeSamagri': state.includeSamagri,
+                      },
+                    );
                   },
                 );
               },
@@ -160,42 +175,51 @@ class _AddressHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 8, 16, 0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new, size: 18),
-            onPressed: onBack,
+      child: Container(          decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0.0, 0.14, 0.30, 1.0],
+            colors: [
+              Color(0xFFF36B21),Color(0xFFF79458),
+              Color(0xFFFFF5EA),Color(0xFFFFFDF9),
+            ],
           ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Greater Noida',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF1E1E1E),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new, size: 18),
+              onPressed: onBack,
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Greater Noida',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF1E1E1E),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '810, NX One, Tower 4, Amrapali Dream Valley',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
+                    const SizedBox(height: 2),
+                    Text(
+                      '810, NX One, Tower 4, Amrapali Dream Valley',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -354,16 +378,14 @@ class _TimeSlotGrid extends StatelessWidget {
             width: (MediaQuery.of(context).size.width - 32 - 20) / 3,
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: BoxDecoration(
-              color: isSelected
-                  ? const Color(0xFFFF6B00)
-                  : Colors.transparent,
+              color: isSelected ? const Color(0xFFFF6B00) : Colors.transparent,
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
                 color: isSelected
                     ? const Color(0xFFFF6B00)
                     : isAvailable
-                        ? const Color(0xFFE0E0E0)
-                        : const Color(0xFFF0F0F0),
+                    ? const Color(0xFFE0E0E0)
+                    : const Color(0xFFF0F0F0),
               ),
             ),
             child: Text(
@@ -375,8 +397,8 @@ class _TimeSlotGrid extends StatelessWidget {
                 color: isSelected
                     ? Colors.white
                     : isAvailable
-                        ? const Color(0xFF1E1E1E)
-                        : const Color(0xFFBDBDBD),
+                    ? const Color(0xFF1E1E1E)
+                    : const Color(0xFFBDBDBD),
               ),
             ),
           ),
@@ -473,8 +495,7 @@ class _BottomBar extends StatelessWidget {
           children: [
             // Price badge
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
               decoration: BoxDecoration(
                 color: const Color(0xFFE65100),
                 borderRadius: BorderRadius.circular(10),
@@ -506,8 +527,7 @@ class _BottomBar extends StatelessWidget {
                   ),
                   child: const Text(
                     'Place Order',
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -518,3 +538,4 @@ class _BottomBar extends StatelessWidget {
     );
   }
 }
+
