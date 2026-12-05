@@ -3,19 +3,13 @@ import '../models/pandit_model.dart';
 
 abstract class PanditRemoteDataSource {
   Future<List<PanditModel>> getPandits(String? poojaFilter);
-
   Future<List<PanditPoojaServiceModel>> getPoojaServices(String? poojaFilter);
-
   Future<List<String>> getPoojaCategories();
-
   Future<List<SamagriItemModel>> getSamagriCatalog();
 
   Future<List<SamagriItemModel>> getRecommendedSamagri();
-
   Future<PanditPoojaServiceModel> getPoojaServiceDetails(String serviceId);
-
   Future<bool> toggleSamagriFavorite(String itemId);
-
   Future<PanditBookingConfirmation> bookPandit({
     required String panditId,
     required String poojaName,
@@ -89,12 +83,11 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '21k+',
       'visual_kind': 'rahu_ketu',
       'duration': '2 hrs',
-      'description':
-          'Complete Vedic Rahu-Ketu Graha Shanti vidhi with sankalp, mantra jaap, and hawan to harmonize planetary transitions.',
+      'description':'Complete Vedic Rahu-Ketu Graha Shanti vidhi with sankalp, mantra jaap, and hawan to harmonize planetary transitions.',
     },
     {
       'id': 'saraswati_career',
-      'title': 'Saraswati Pooja for Career Growth',
+      'title': 'Saraswati Pooja for Career',
       'category': 'Career & Vidya',
       'pandit_id': '2',
       'pandit_name': 'Pandit Raghavendra Mishra',
@@ -104,8 +97,7 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '11k+',
       'visual_kind': 'saraswati',
       'duration': '90 mins',
-      'description':
-          'Auspicious Maa Saraswati pooja for focus, academic brilliance, creative clarity, and steady career advancement.',
+      'description':'Auspicious Maa Saraswati pooja for focus, academic brilliance, creative clarity, and steady career advancement.',
     },
     {
       'id': 'mangal_dosh_nivaran',
@@ -119,12 +111,11 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '17k+',
       'visual_kind': 'mangal_dosh',
       'duration': '90 mins',
-      'description':
-          'Traditional Mangal Dosh shanti and Navagraha ahuti performed with authentic Vedic chanting for harmony and peace.',
+      'description':'Traditional Mangal Dosh shanti and Navagraha ahuti performed with authentic Vedic chanting for harmony and peace.',
     },
     {
       'id': 'dhan_akarshan_lakshmi',
-      'title': 'Dhan Akarshan Lakshmi Pooja',
+      'title': 'Dhan Akarshan Lakshmi',
       'category': 'Prosperity',
       'pandit_id': '3',
       'pandit_name': 'Acharya Vivek Shastri',
@@ -134,12 +125,11 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '36k+',
       'visual_kind': 'lakshmi',
       'duration': '2.5 hrs',
-      'description':
-          'Sacred Shri Suktam & Mahalakshmi archana performed for abundance, business growth, and household prosperity.',
+      'description':'Sacred Shri Suktam & Mahalakshmi archana performed for abundance, business growth, and household prosperity.',
     },
     {
       'id': 'griha_pravesh_shanti',
-      'title': 'Griha Pravesh Vastu Shanti Pooja',
+      'title': 'Griha Pravesh Vastu Pooja',
       'category': 'Griha Pravesh',
       'pandit_id': '4',
       'pandit_name': 'Pandit Vishwanath Tiwari',
@@ -149,8 +139,7 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '14k+',
       'visual_kind': 'griha_pravesh',
       'duration': '3 hrs',
-      'description':
-          'Vastu purush poojan, Kalash sthapana, and hawan to purify your new home with divine blessings.',
+      'description':'Vastu purush poojan, Kalash sthapana, and hawan to purify your new home with divine blessings.',
     },
     {
       'id': 'rudrabhishek_pooja',
@@ -164,8 +153,7 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '19k+',
       'visual_kind': 'rudrabhishek',
       'duration': '2 hrs',
-      'description':
-          'Sacred Panchamrit Rudrabhishek of Lord Shiva with Rudrashtadhyayi path for health, protection, and serenity.',
+      'description':'Sacred Panchamrit Rudrabhishek of Lord Shiva with Rudrashtadhyayi path for health, protection, and serenity.',
     },
     {
       'id': 'satyanarayan_katha',
@@ -179,8 +167,7 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '24k+',
       'visual_kind': 'satyanarayan',
       'duration': '2 hrs',
-      'description':
-          'Auspicious family pooja and five-chapter Satyanarayan katha with prasad distribution and aarti.',
+      'description':'Auspicious family pooja and five-chapter Satyanarayan katha with prasad distribution and aarti.',
     },
     {
       'id': 'navgrah_shanti_hawan',
@@ -194,8 +181,7 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
       'review_count_label': '12k+',
       'visual_kind': 'navgrah',
       'duration': '2 hrs',
-      'description':
-          'Balanced nine-planet mantra ahuti and samagri hawan to bring peace and positive momentum.',
+      'description':'Balanced nine-planet mantra ahuti and samagri hawan to bring peace and positive momentum.',
     },
   ];
 
@@ -269,9 +255,8 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
   Future<List<PanditModel>> getPandits(String? poojaFilter) async {
     await Future.delayed(const Duration(milliseconds: 120));
 
-    if (poojaFilter == null || poojaFilter.isEmpty || poojaFilter == 'All') {
-      return _mockPandits.map(PanditModel.fromJson).toList();
-    }
+    if (poojaFilter == null || poojaFilter.isEmpty || poojaFilter == 'All') return _mockPandits.map(PanditModel.fromJson).toList();
+    
 
     final filtered = _mockPandits.where((p) {
       final poojas = List<String>.from(p['supported_poojas'] ?? const []);
@@ -286,15 +271,8 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
     String? poojaFilter,
   ) async {
     await Future.delayed(const Duration(milliseconds: 150));
-
-    if (poojaFilter == null || poojaFilter.isEmpty || poojaFilter == 'All') {
-      return _mockPoojaServices.map(PanditPoojaServiceModel.fromJson).toList();
-    }
-
-    final filtered = _mockPoojaServices
-        .where((s) => s['category'] == poojaFilter)
-        .map(PanditPoojaServiceModel.fromJson)
-        .toList();
+    if (poojaFilter == null || poojaFilter.isEmpty || poojaFilter == 'All') return _mockPoojaServices.map(PanditPoojaServiceModel.fromJson).toList();
+    final filtered = _mockPoojaServices.where((s) => s['category'] == poojaFilter).map(PanditPoojaServiceModel.fromJson).toList();
     return filtered;
   }
 
@@ -314,36 +292,18 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
 
   @override
   Future<List<SamagriItemModel>> getSamagriCatalog() async {
-    return _mockDefaultSamagri
-        .map(
-          (json) => SamagriItemModel.fromJson(
-            json,
-            isFavorite: _favoriteSamagriIds.contains(json['id']),
-          ),
-        )
-        .toList();
+    return _mockDefaultSamagri.map((json) => SamagriItemModel.fromJson(json,isFavorite: _favoriteSamagriIds.contains(json['id']))).toList();
   }
 
   @override
   Future<List<SamagriItemModel>> getRecommendedSamagri() async {
-    return _mockRecommendedSamagri
-        .map(
-          (json) => SamagriItemModel.fromJson(
-            json,
-            isFavorite: _favoriteSamagriIds.contains(json['id']),
-          ),
-        )
-        .toList();
+    return _mockRecommendedSamagri.map((json) => SamagriItemModel.fromJson(json,isFavorite: _favoriteSamagriIds.contains(json['id']))).toList();
   }
 
   @override
-  Future<PanditPoojaServiceModel> getPoojaServiceDetails(
-    String serviceId,
+  Future<PanditPoojaServiceModel> getPoojaServiceDetails( String serviceId,
   ) async {
-    final found = _mockPoojaServices.firstWhere(
-      (item) => item['id'] == serviceId,
-      orElse: () => _mockPoojaServices.first,
-    );
+    final found = _mockPoojaServices.firstWhere((item) => item['id'] == serviceId,orElse: () => _mockPoojaServices.first);
     return PanditPoojaServiceModel.fromJson(found);
   }
 
@@ -371,13 +331,8 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
   }) async {
     await Future.delayed(const Duration(milliseconds: 300));
 
-    final panditMatch = _mockPandits.firstWhere(
-      (p) => p['id'] == panditId,
-      orElse: () => _mockPandits.first,
-    );
-
-    final bookingNumber =
-        100000 + (DateTime.now().millisecondsSinceEpoch % 899999);
+    final panditMatch = _mockPandits.firstWhere((p) => p['id'] == panditId,orElse: () => _mockPandits.first);
+    final bookingNumber =100000 + (DateTime.now().millisecondsSinceEpoch % 899999);
 
     return PanditBookingConfirmation(
       bookingId: 'PND-$bookingNumber',
