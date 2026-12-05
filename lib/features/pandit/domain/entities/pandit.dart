@@ -1,29 +1,22 @@
 import 'package:equatable/equatable.dart';
 
-enum PanditServiceMode { pickUp, atHome, visitCenter }
-
+enum PanditServiceMode {pickUp, atHome, visitCenter}
 extension PanditServiceModeX on PanditServiceMode {
   String get label {
     switch (this) {
-      case PanditServiceMode.pickUp:
-        return 'PICK UP';
-      case PanditServiceMode.atHome:
-        return 'AT HOME';
-      case PanditServiceMode.visitCenter:
-        return 'VISIT CENTER';
+      case PanditServiceMode.pickUp: return 'PICK UP';
+      case PanditServiceMode.atHome: return 'AT HOME';
+      case PanditServiceMode.visitCenter:return 'VISIT CENTER';
     }
   }
 }
 
 enum PanditPaymentMode { cash, upi }
-
 extension PanditPaymentModeX on PanditPaymentMode {
   String get label {
     switch (this) {
-      case PanditPaymentMode.cash:
-        return 'Pay cash';
-      case PanditPaymentMode.upi:
-        return 'Pay via UPI';
+      case PanditPaymentMode.cash: return 'Pay cash';
+      case PanditPaymentMode.upi: return 'Pay via UPI';
     }
   }
 }
@@ -49,14 +42,13 @@ class Pandit extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        specialization,
-        imageUrl,
-        location,
-        rating,
-        supportedPoojas,
-      ];
+    id,name,
+    specialization,
+    imageUrl,
+    location,
+    rating,
+    supportedPoojas,
+  ];
 }
 
 class PanditPoojaService extends Equatable {
@@ -92,19 +84,18 @@ class PanditPoojaService extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        category,
-        panditId,
-        panditName,
-        price,
-        originalPrice,
-        rating,
-        reviewCountLabel,
-        visualKind,
-        duration,
-        description,
-      ];
+    id,title,
+    category,
+    panditId,
+    panditName,
+    price,
+    originalPrice,
+    rating,
+    reviewCountLabel,
+    visualKind,
+    duration,
+    description,
+  ];
 }
 
 class PanditDateOption extends Equatable {
@@ -178,36 +169,28 @@ class SamagriItem extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        variant,
-        price,
-        originalPrice,
-        rating,
-        reviewCountLabel,
-        visualKind,
-        isFavorite,
-      ];
+    id,title,
+    variant,price,
+    originalPrice,
+    rating,
+    reviewCountLabel,
+    visualKind,
+    isFavorite,
+  ];
 }
 
 class SelectedSamagriItem extends Equatable {
   final SamagriItem item;
   final int quantity;
 
-  const SelectedSamagriItem({
-    required this.item,
-    required this.quantity,
-  });
+  const SelectedSamagriItem({required this.item, required this.quantity});
 
   int get lineTotal => item.price * quantity;
   int get lineOriginalTotal => item.originalPrice * quantity;
   int get lineSavings => (lineOriginalTotal - lineTotal).clamp(0, lineOriginalTotal);
 
   SelectedSamagriItem copyWith({SamagriItem? item, int? quantity}) {
-    return SelectedSamagriItem(
-      item: item ?? this.item,
-      quantity: quantity ?? this.quantity,
-    );
+    return SelectedSamagriItem(item: item ?? this.item,quantity: quantity ?? this.quantity);
   }
 
   @override
@@ -218,10 +201,7 @@ class PanditAddress extends Equatable {
   final String city;
   final String fullAddress;
 
-  const PanditAddress({
-    required this.city,
-    required this.fullAddress,
-  });
+  const PanditAddress({required this.city, required this.fullAddress});
 
   @override
   List<Object?> get props => [city, fullAddress];
@@ -256,16 +236,16 @@ class PanditBookingConfirmation extends Equatable {
 
   @override
   List<Object?> get props => [
-        bookingId,
-        poojaTitle,
-        panditName,
-        date,
-        timeSlot,
-        serviceMode,
-        paymentMode,
-        address,
-        totalPayable,
-        totalSavings,
-        createdAt,
-      ];
+    bookingId,
+    poojaTitle,
+    panditName,
+    date,
+    timeSlot,
+    serviceMode,
+    paymentMode,
+    address,
+    totalPayable,
+    totalSavings,
+    createdAt,
+  ];
 }
