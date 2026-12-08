@@ -508,8 +508,7 @@ class _PaymentModeSection extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Text(
-                        mode.label,
+                      Text(mode.label,
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
@@ -518,8 +517,7 @@ class _PaymentModeSection extends StatelessWidget {
                       ),
                       const Spacer(),
                       Container(
-                        width: 22,
-                        height: 22,
+                        width: 22,height: 22,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
@@ -532,8 +530,7 @@ class _PaymentModeSection extends StatelessWidget {
                         child: isSelected
                             ? Center(
                                 child: Container(
-                                  width: 10,
-                                  height: 10,
+                                  width: 10,height: 10,
                                   decoration: const BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: Color(0xFF1E1E1E),
