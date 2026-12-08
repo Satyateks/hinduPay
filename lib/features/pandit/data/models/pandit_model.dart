@@ -12,8 +12,7 @@ class PanditModel extends Pandit {
   });
 
   factory PanditModel.fromJson(Map<String, dynamic> json) {
-    final rawPoojas =
-        json['supported_poojas'] ?? json['supportedPoojas'] ?? json['supportedpoojas'] ?? [];
+    final rawPoojas = json['supported_poojas'] ?? json['supportedPoojas'] ?? json['supportedpoojas'] ?? [];
     return PanditModel(
       id: json['id']?.toString() ?? '',
       name: json['name']?.toString() ?? '',
@@ -27,8 +26,7 @@ class PanditModel extends Pandit {
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'name': name,
+      'id': id,'name': name,
       'specialization': specialization,
       'image_url': imageUrl,
       'rating': rating,
@@ -86,9 +84,7 @@ class SamagriItemModel extends SamagriItem {
   });
 
   factory SamagriItemModel.fromJson(
-    Map<String, dynamic> json, {
-    bool isFavorite = false,
-  }) {
+    Map<String, dynamic> json, {bool isFavorite = false}) {
     return SamagriItemModel(
       id: json['id']?.toString() ?? '',
       title: json['title']?.toString() ?? '',
