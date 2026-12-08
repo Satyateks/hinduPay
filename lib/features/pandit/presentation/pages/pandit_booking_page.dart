@@ -266,9 +266,7 @@ class _ModeOfServiceRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
                   gradient: isSelected
-                      ? const LinearGradient(
-                          colors: [Color(0xFFF57C20), Color(0xFFE05612)],
-                        )
+                      ? const LinearGradient(colors: [Color(0xFFF57C20), Color(0xFFE05612)])
                       : null,
                   color: isSelected ? null : Colors.transparent,
                   borderRadius: BorderRadius.circular(20),
@@ -506,8 +504,7 @@ class _PaymentModeSection extends StatelessWidget {
                 onTap: () => onSelected(mode),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 15,
+                    horizontal: 18,vertical: 15,
                   ),
                   child: Row(
                     children: [
@@ -585,16 +582,14 @@ class _BottomBar extends StatelessWidget {
           height: 52,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
+              begin: Alignment.topCenter,end: Alignment.bottomCenter,
               colors: [Color(0xFFF57C20), Color(0xFFE05612)],
             ),
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
                 color: const Color(0xFFE05612).withValues(alpha: 0.30),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
+                blurRadius: 12,offset: const Offset(0, 4),
               ),
             ],
           ),
