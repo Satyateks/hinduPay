@@ -31,8 +31,7 @@ class Panditsearchheader extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.48),
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.55),
+                border: Border.all( color: Colors.white.withValues(alpha: 0.55),
                   width: 1.1,
                 ),
                 boxShadow: [
@@ -78,21 +77,41 @@ class Panditsearchheader extends StatelessWidget {
                       ),
                     ),
                   ),
+                  TextField(controller: controller,
+                  onChanged: onChanged,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.red,
+                    fontWeight: FontWeight(12),
+                   ),
+                   decoration: InputDecoration(hintText: "show all search results....",
+                   hintStyle: TextStyle(fontSize: 11,color: Colors.limeAccent,fontWeight: FontWeight.w400
+                   ),border: InputBorder.none,
+                   focusColor: Colors.lightGreen,
+                   focusedBorder: InputBorder.none,
+                   disabledBorder: InputBorder.none,
+                   contentPadding: EdgeInsets.zero,
+                   error: Text('no data found in search bar....'),
+                   errorBorder: InputBorder.none,isDense: true,
+                   helperText: 'no data found please search again...',
+                   hintMaxLines: 11,hintTextDirection: TextDirection.rtl,
+                   maintainHintHeight: true, maintainLabelSize: false,
+                   
+                   ),
+                   ),
                   if (controller.text.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: InkWell(
                         onTap: onClearTap,
                         borderRadius: BorderRadius.circular(12),
-                        child: const Icon(
-                          Icons.close_rounded,
+                        child: const Icon(Icons.close_rounded,
                           size: 18,
                           color: Color(0xFF5D4C42),
                         ),
                       ),
                     ),
-                  InkWell(
-                    onTap: onMicTap,
+                  InkWell(onTap: onMicTap,
                     borderRadius: BorderRadius.circular(16),
                     child: Icon(
                       isListening ? Icons.mic : Icons.mic_none_outlined,
@@ -110,9 +129,8 @@ class Panditsearchheader extends StatelessWidget {
           InkWell(
             onTap: onProfileTap,
             borderRadius: BorderRadius.circular(24),
-            child: Container(
-              width: 44,
-              height: 44,
+            child: Container(width: 44,
+              height: 44, 
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.white.withValues(alpha: 0.45),
@@ -129,24 +147,17 @@ class Panditsearchheader extends StatelessWidget {
                 ],
               ),
               child: const Center(
-                child: Icon(
-                  Icons.person_outline_rounded,
-                  color: Color(0xFF3A2D25),
-                  size: 22,
+                child: Icon(Icons.person_outline_rounded,
+                  color: Color(0xFF3A2D25),size: 22,
                 ),
               ),
             ),
           ),
           Center(
-            child: Column(
-              children: [
-                Text(
-                  'data ',
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight()),
-                ),
-              ],
+            child:Column(
+              children: [Text('data ',style: TextStyle(fontSize: 11),)],
             ),
-          ),
+          )
         ],
       ),
     );
