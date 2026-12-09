@@ -21,9 +21,8 @@ class _PanditsPageState extends State<PanditsPage> {
   final TextEditingController _searchController = TextEditingController();
   late final stt.SpeechToText _speech;
   bool _isListening = false;
-  
 
-   @override
+  @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
@@ -45,7 +44,8 @@ class _PanditsPageState extends State<PanditsPage> {
           if (!mounted) return;
           final words = result.recognizedWords;
           setState(() {
-            _searchController.value = TextEditingValue(text: words,
+            _searchController.value = TextEditingValue(
+              text: words,
               selection: TextSelection.collapsed(offset: words.length),
             );
           });
@@ -57,20 +57,21 @@ class _PanditsPageState extends State<PanditsPage> {
     }
   }
 
- 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: Container(
-          decoration: const BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             stops: [0.0, 0.14, 0.30, 1.0],
             colors: [
-              Color(0xFFF36B21),Color(0xFFF79458),
-              Color(0xFFFFF5EA),Color(0xFFFFFDF9),
+              Color(0xFFF36B21),
+              Color(0xFFF79458),
+              Color(0xFFFFF5EA),
+              Color(0xFFFFFDF9),
             ],
           ),
         ),
@@ -85,13 +86,22 @@ class _PanditsPageState extends State<PanditsPage> {
                   return Panditsearchheader(
                     controller: _searchController,
                     isListening: _isListening,
-                    onChanged: (query) {context.read<AstrologerBloc>().add(SearchAstrologers(query));},
+                    onChanged: (query) {
+                      context.read<AstrologerBloc>().add(
+                        SearchAstrologers(query),
+                      );
+                    },
                     onMicTap: _toggleListening,
-                    onClearTap: () {_searchController.clear();context.read<AstrologerBloc>().add(const SearchAstrologers(''));},
+                    onClearTap: () {
+                      _searchController.clear();
+                      context.read<AstrologerBloc>().add(
+                        const SearchAstrologers(''),
+                      );
+                    },
                     onProfileTap: () => context.push('/main/profile'),
                   );
                 },
-              ),              
+              ),
               const Padding(
                 padding: EdgeInsets.fromLTRB(16, 21, 16, 16),
                 child: Text(
@@ -106,22 +116,38 @@ class _PanditsPageState extends State<PanditsPage> {
               Expanded(
                 child: BlocBuilder<PanditBloc, PanditState>(
                   builder: (context, state) {
-                    if (state.status == PanditStatus.loading) return const Center(child: CircularProgressIndicator(color: Color(0xFFFF6B00)));
-                    if (state.services.isEmpty &&state.status == PanditStatus.loaded) return const Center(child: Text('No Pooja services available'));
-                    
+                    if (state.status == PanditStatus.loading)
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xFFFF6B00),
+                        ),
+                      );
+                    if (state.services.isEmpty &&
+                        state.status == PanditStatus.loaded)
+                      return const Center(
+                        child: Text('No Pooja services available'),
+                      );
+
                     return GridView.builder(
                       padding: const EdgeInsets.fromLTRB(14, 0, 14, 100),
-                      gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
-                        // crossAxisCount: 2,crossAxisSpacing: 11,
-                        // mainAxisSpacing: 14,childAspectRatio: 0.56,
-                        crossAxisCount: 2,mainAxisSpacing: 8,
-                        crossAxisSpacing: 8,childAspectRatio: 0.72,
-                      ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            // crossAxisCount: 2,crossAxisSpacing: 11,
+                            // mainAxisSpacing: 14,childAspectRatio: 0.56,
+                            crossAxisCount: 2,
+                            mainAxisSpacing: 8,
+                            crossAxisSpacing: 8,
+                            childAspectRatio: 0.72,
+                          ),
                       itemCount: state.services.length,
                       itemBuilder: (context, index) {
                         return _PoojaServiceCard(
                           service: state.services[index],
-                          onBookNow: () => context.push('/main/pandits/booking',extra: state.services[index]));
+                          onBookNow: () => context.push(
+                            '/main/pandits/booking',
+                            extra: state.services[index],
+                          ),
+                        );
                       },
                     );
                   },
@@ -133,7 +159,6 @@ class _PanditsPageState extends State<PanditsPage> {
       ),
     );
   }
-
 }
 
 // ========================================================================
@@ -149,13 +174,20 @@ class _PoojaServiceCard extends StatelessWidget {
 
   String _getServiceImage(String visualKind) {
     switch (visualKind) {
-      case 'rahu_ketu':return AppImg.astrologer1Img;
-      case 'rudrabhishek':return AppImg.astrologerImg;
-      case 'satyanarayan': return AppImg.panditjiImg;
-      case 'saraswati':return AppImg.astrologer2Img;
-      case 'navgrah':return AppImg.astrologer3Img;
-      case 'griha_pravesh': return AppImg.pandirmanImg;
-      default: return AppImg.astrologer4Img;
+      case 'rahu_ketu':
+        return AppImg.astrologer1Img;
+      case 'rudrabhishek':
+        return AppImg.astrologerImg;
+      case 'satyanarayan':
+        return AppImg.panditjiImg;
+      case 'saraswati':
+        return AppImg.astrologer2Img;
+      case 'navgrah':
+        return AppImg.astrologer3Img;
+      case 'griha_pravesh':
+        return AppImg.pandirmanImg;
+      default:
+        return AppImg.astrologer4Img;
     }
   }
 
@@ -179,15 +211,20 @@ class _PoojaServiceCard extends StatelessWidget {
         children: [
           // Service image
           ClipRRect(
-            borderRadius:const BorderRadius.vertical(top: Radius.circular(12)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
             child: SizedBox(
               height: 151,
               width: double.infinity,
-              child: Image.asset(_getServiceImage(service.visualKind),
+              child: Image.asset(
+                _getServiceImage(service.visualKind),
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => Container(
                   color: const Color(0xFFFFF3E0),
-                  child: const Icon(Icons.temple_hindu,size: 40, color: _accentOrange),
+                  child: const Icon(
+                    Icons.temple_hindu,
+                    size: 40,
+                    color: _accentOrange,
+                  ),
                 ),
               ),
             ),
@@ -208,12 +245,13 @@ class _PoojaServiceCard extends StatelessWidget {
                         fontFamily: 'SF Pro',
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        height: 1.0,letterSpacing: 0, 
+                        height: 1.0,
+                        letterSpacing: 0,
                         color: Color(0xFF1E1E1E),
                       ),
                     ),
                     const Spacer(),
-                    const Icon(Icons.star,size: 8, color: _accentOrange),
+                    const Icon(Icons.star, size: 8, color: _accentOrange),
                     Text(
                       service.rating.toStringAsFixed(1),
                       style: const TextStyle(
@@ -221,16 +259,16 @@ class _PoojaServiceCard extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w600, // Semibold (590)
                         height: 1.0, // Set to Caption 2 line-height token
-                        letterSpacing: 0, // Set to Caption 2 letter-spacing token
+                        letterSpacing:
+                            0, // Set to Caption 2 letter-spacing token
                       ),
                     ),
                   ],
                 ),
-          
+
                 // Original price + review count
                 Row(
                   children: [
-
                     Text(
                       _fmt(service.originalPrice),
                       style: const TextStyle(
@@ -238,7 +276,8 @@ class _PoojaServiceCard extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w400, // Regular (400)
                         height: 1.0, // Set to Caption 2 line-height token
-                        letterSpacing: 0, // Set to Caption 2 letter-spacing token
+                        letterSpacing:
+                            0, // Set to Caption 2 letter-spacing token
                         color: Color(0xFF9E9E9E),
                         decoration: TextDecoration.lineThrough,
                       ),
@@ -247,14 +286,15 @@ class _PoojaServiceCard extends StatelessWidget {
                     Text(
                       '(${service.reviewCountLabel})',
                       style: const TextStyle(
-                        fontSize: 11, fontFamily: 'SF Pro',
+                        fontSize: 11,
+                        fontFamily: 'SF Pro',
                         color: Color(0xFF9E9E9E),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 7),
-          
+
                 // Title (2 lines)
                 Text(
                   service.title,
@@ -269,10 +309,10 @@ class _PoojaServiceCard extends StatelessWidget {
                     letterSpacing: 0, // Set to Footnote letter-spacing token
                   ),
                 ),
-          
+
                 // const Spacer(),
                 const SizedBox(height: 21),
-          
+
                 // Book Now button
                 SizedBox(
                   width: double.infinity,
@@ -284,9 +324,16 @@ class _PoojaServiceCard extends StatelessWidget {
                       foregroundColor: Colors.white,
                       elevation: 0,
                       padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
                     ),
-                    child: const Text('Book Now',style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                    child: const Text(
+                      'Book Now',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
@@ -312,6 +359,3 @@ class _PoojaServiceCard extends StatelessWidget {
     return '₹$buffer,$lastThree';
   }
 }
-
-
-
