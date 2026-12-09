@@ -230,7 +230,6 @@ class _PoojaServiceCard extends StatelessWidget {
                 // Original price + review count
                 Row(
                   children: [
-
                     Text(
                       _fmt(service.originalPrice),
                       style: const TextStyle(
@@ -244,8 +243,7 @@ class _PoojaServiceCard extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    Text(
-                      '(${service.reviewCountLabel})',
+                    Text('(${service.reviewCountLabel})',
                       style: const TextStyle(
                         fontSize: 11, fontFamily: 'SF Pro',
                         color: Color(0xFF9E9E9E),
