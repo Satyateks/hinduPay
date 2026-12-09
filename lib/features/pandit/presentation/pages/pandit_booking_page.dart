@@ -529,12 +529,8 @@ class _PaymentModeSection extends StatelessWidget {
                         ),
                         child: isSelected
                             ? Center(
-                                child: Container(
-                                  width: 10,height: 10,
-                                  decoration: const BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Color(0xFF1E1E1E),
-                                  ),
+                                child: Container(width: 10,height: 10,
+                                  decoration: const BoxDecoration(shape: BoxShape.circle,color: Color(0xFF1E1E1E)),
                                 ),
                               )
                             : null,
