@@ -29,12 +29,12 @@ class PanditCartPage extends StatelessWidget {
               builder: (context, state) {
                 if (state.totalSavings <= 0) return const SizedBox.shrink();
                 return Container(
-                  width: double.infinity,
+                  width: double.infinity,height: 21.09,
                   padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   color: const Color(0xFF4CAF50),
                   child: Text(
                     'Yay! You saved ₹${state.totalSavings} on this order',
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.center,softWrap: true,
                     style: const TextStyle(fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
