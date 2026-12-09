@@ -83,20 +83,7 @@ class PanditPoojaService extends Equatable {
   int get savings => (originalPrice - price).clamp(0, originalPrice);
 
   @override
-  List<Object?> get props => [
-    id,title,
-    category,
-    panditId,
-    panditName,
-    price,
-    originalPrice,
-    rating,
-    reviewCountLabel,
-    visualKind,
-    duration,
-    description,
-  ];
-}
+  List<Object?> get props => [id, title, category, panditId, panditName, price, originalPrice,rating, reviewCountLabel, visualKind, duration, description];}
 
 class PanditDateOption extends Equatable {
   final DateTime date;
@@ -249,3 +236,7 @@ class PanditBookingConfirmation extends Equatable {
     createdAt,
   ];
 }
+
+
+
+
