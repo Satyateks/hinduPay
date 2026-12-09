@@ -30,14 +30,12 @@ class PanditCartPage extends StatelessWidget {
                 if (state.totalSavings <= 0) return const SizedBox.shrink();
                 return Container(
                   width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   color: const Color(0xFF4CAF50),
                   child: Text(
                     'Yay! You saved ₹${state.totalSavings} on this order',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 13,
+                    style: const TextStyle(fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
@@ -57,12 +55,8 @@ class PanditCartPage extends StatelessWidget {
                       ...state.cartItems.map(
                         (entry) => _CartItemTile(
                           entry: entry,
-                          onIncrement: () => context.read<PanditBloc>().add(
-                              UpdateSamagriQuantityEvent(
-                                  itemId: entry.item.id, delta: 1)),
-                          onDecrement: () => context.read<PanditBloc>().add(
-                              UpdateSamagriQuantityEvent(
-                                  itemId: entry.item.id, delta: -1)),
+                          onIncrement: () => context.read<PanditBloc>().add(UpdateSamagriQuantityEvent(itemId: entry.item.id, delta: 1)),
+                          onDecrement: () => context.read<PanditBloc>().add(UpdateSamagriQuantityEvent(itemId: entry.item.id, delta: -1)),
                         ),
                       ),
 
@@ -90,13 +84,8 @@ class PanditCartPage extends StatelessWidget {
                               final item = state.recommendedSamagri[index];
                               return _RecommendedCard(
                                 item: item,
-                                onFavoriteTap: () => context
-                                    .read<PanditBloc>()
-                                    .add(ToggleSamagriFavoriteEvent(item.id)),
-                                onAddTap: () => context
-                                    .read<PanditBloc>()
-                                    .add(UpdateSamagriQuantityEvent(
-                                        itemId: item.id, delta: 1)),
+                                onFavoriteTap: () => context.read<PanditBloc>().add(ToggleSamagriFavoriteEvent(item.id)),
+                                onAddTap: () => context.read<PanditBloc>().add(UpdateSamagriQuantityEvent(itemId: item.id, delta: 1)),
                               );
                             },
                           ),
