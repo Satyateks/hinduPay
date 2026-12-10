@@ -103,12 +103,9 @@ class _MobilePayPageState extends State<MobilePayPage> {
   void _onSearchChanged() {
     final query = _searchController.text.trim().toLowerCase();
     setState(() {
-      if (query.isEmpty) {
-        _filteredContacts = _allContacts;
-      } else {
-        _filteredContacts = _allContacts.where((c) =>c.name.toLowerCase().contains(query) || c.phoneOrUpi.toLowerCase().contains(query)).toList();
-      }
-    });
+      if (query.isEmpty) _filteredContacts = _allContacts;
+      else _filteredContacts = _allContacts.where((c) =>c.name.toLowerCase().contains(query) || c.phoneOrUpi.toLowerCase().contains(query)).toList();
+     });
   }
 
   @override
