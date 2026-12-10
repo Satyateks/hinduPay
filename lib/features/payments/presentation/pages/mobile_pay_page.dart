@@ -60,12 +60,6 @@ class _MobilePayPageState extends State<MobilePayPage> {
       avatarBg: Color(0xFF4DD0E1),
     ),
     ContactItem(
-      name: 'Subhash Kumar',
-      phoneOrUpi: '9824428528',
-      initials: 'SK',
-      avatarBg: Color(0xFF4DD0E1),
-    ),
-    ContactItem(
       name: 'Aman Kumar',
       phoneOrUpi: '9824428528',
       initials: 'AK',
