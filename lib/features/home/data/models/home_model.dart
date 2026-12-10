@@ -18,57 +18,21 @@ class HomeModel extends Home {
 
   factory HomeModel.fromJson(Map<String, dynamic> json) {
     return HomeModel(
-      quickActions: _parseList(
-        json['quick_actions'],
-        (item) => HomeQuickActionModel.fromJson(item as Map<String, dynamic>),
-      ),
-      temples: _parseList(
-        json['temples'],
-        (item) => HomeTempleModel.fromJson(item as Map<String, dynamic>),
-      ),
-      causes: _parseList(
-        json['causes'],
-        (item) => HomeCauseModel.fromJson(item as Map<String, dynamic>),
-      ),
-      astrology: json['astrology'] != null
-          ? HomeAstrologyModel.fromJson(
-              json['astrology'] as Map<String, dynamic>,
-            )
-          : null,
-      poojas: _parseList(
-        json['poojas'],
-        (item) => HomePoojaModel.fromJson(item as Map<String, dynamic>),
-      ),
-      upcomingActivities: _parseList(
-        json['upcoming_activities'],
-        (item) => HomeActivityModel.fromJson(item as Map<String, dynamic>),
-      ),
-      recommendations: _parseList(
-        json['recommendations'],
-        (item) =>
-            HomeRecommendationModel.fromJson(item as Map<String, dynamic>),
-      ),
+      quickActions: _parseList(json['quick_actions'],(item) => HomeQuickActionModel.fromJson(item as Map<String, dynamic>)),
+      temples: _parseList(json['temples'],(item) => HomeTempleModel.fromJson(item as Map<String, dynamic>)),
+      causes: _parseList(json['causes'],(item) => HomeCauseModel.fromJson(item as Map<String, dynamic>)),
+      astrology: json['astrology'] != null ? HomeAstrologyModel.fromJson(json['astrology'] as Map<String, dynamic>)  : null,
+      poojas: _parseList(json['poojas'],(item) => HomePoojaModel.fromJson(item as Map<String, dynamic>)),
+      upcomingActivities: _parseList(json['upcoming_activities'], (item) => HomeActivityModel.fromJson(item as Map<String, dynamic>)),
+      recommendations: _parseList(json['recommendations'], (item) =>HomeRecommendationModel.fromJson(item as Map<String, dynamic>)),
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'quick_actions': quickActions
-          .map(
-            (item) => {'id': item.id, 'title': item.title, 'icon': item.icon},
-          )
-          .toList(),
+      'quick_actions': quickActions.map((item) => {'id': item.id, 'title': item.title, 'icon': item.icon}).toList(),
 
-      'temples': temples
-          .map(
-            (item) => {
-              'id': item.id,
-              'name': item.name,
-              'image': item.image,
-              'location': item.location,
-            },
-          )
-          .toList(),
+      'temples': temples.map((item) => {'id': item.id,'name': item.name,'image': item.image,'location': item.location}).toList(),
 
       'causes': causes
           .map(
@@ -126,10 +90,7 @@ class HomeModel extends Home {
   }
 
   static List<T> _parseList<T>(dynamic value, T Function(dynamic item) parser) {
-    if (value is! List) {
-      return [];
-    }
-
+    if (value is! List) return [];
     return value.map(parser).toList();
   }
 }
