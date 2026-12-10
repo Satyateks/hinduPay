@@ -5,20 +5,11 @@ import '../entities/pandit.dart';
 abstract class PanditRepository {
   Future<Either<Failure, List<Pandit>>> getPandits({String? poojaFilter});
 
-  Future<Either<Failure, List<PanditPoojaService>>> getPoojaServices({
-    String? poojaFilter,
-  });
-
+  Future<Either<Failure, List<PanditPoojaService>>> getPoojaServices({String? poojaFilter});
   Future<Either<Failure, List<String>>> getPoojaCategories();
-
   Future<Either<Failure, List<SamagriItem>>> getSamagriCatalog();
-
   Future<Either<Failure, List<SamagriItem>>> getRecommendedSamagri();
-
-  Future<Either<Failure, PanditPoojaService>> getPoojaServiceDetails(
-    String serviceId,
-  );
-
+  Future<Either<Failure, PanditPoojaService>> getPoojaServiceDetails(String serviceId);
   Future<Either<Failure, bool>> toggleSamagriFavorite(String itemId);
 
   Future<Either<Failure, PanditBookingConfirmation>> bookPandit({
