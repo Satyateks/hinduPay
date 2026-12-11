@@ -31,15 +31,10 @@ class HomeModel extends Home {
   Map<String, dynamic> toJson() {
     return {
       'quick_actions': quickActions.map((item) => {'id': item.id, 'title': item.title, 'icon': item.icon}).toList(),
-
       'temples': temples.map((item) => {'id': item.id,'name': item.name,'image': item.image,'location': item.location}).toList(),
-
-      'causes': causes
-          .map(
-            (item) => {
+      'causes': causes.map((item) => {
               'id': item.id,
-              'title': item.title,
-              'image': item.image,
+              'title': item.title,'image': item.image,
               'target_amount': item.targetAmount,
               'collected_amount': item.collectedAmount,
             },
@@ -48,44 +43,38 @@ class HomeModel extends Home {
 
       'astrology': astrology == null
           ? null
-          : {
+          : {                                                                                                                                           
               'title': astrology!.title,
               'subtitle': astrology!.subtitle,
               'image': astrology!.image,
             },
 
-      'poojas': poojas
-          .map(
-            (item) => {
+      'poojas': poojas.map(                                                                                                                                                                                                                                                                                                                                                               
+            (item) => {  
               'id': item.id,
               'name': item.name,
               'image': item.image,
               'price': item.price,
-            },
-          )
-          .toList(),
-
+            },                                                               
+          ).toList(),
+         
       'upcoming_activities': upcomingActivities
-          .map(
-            (item) => {
+          .map((item) => {
               'id': item.id,
               'title': item.title,
               'date': item.date,
               'image': item.image,
             },
-          )
-          .toList(),
+          ).toList(),
 
       'recommendations': recommendations
-          .map(
-            (item) => {
+          .map((item) => {
               'id': item.id,
               'title': item.title,
               'image': item.image,
               'type': item.type,
             },
-          )
-          .toList(),
+          ).toList(),
     };
   }
 
