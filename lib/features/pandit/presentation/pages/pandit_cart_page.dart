@@ -29,12 +29,12 @@ class PanditCartPage extends StatelessWidget {
               builder: (context, state) {
                 if (state.totalSavings <= 0) return const SizedBox.shrink();
                 return Container(
-                  width: double.infinity,height: 21.09,
+                  width: double.infinity,
                   padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   color: const Color(0xFF4CAF50),
                   child: Text(
                     'Yay! You saved ₹${state.totalSavings} on this order',
-                    textAlign: TextAlign.center,softWrap: true,
+                    textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
@@ -52,9 +52,7 @@ class PanditCartPage extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
                     children: [
                       // Cart items
-                      ...state.cartItems.map(
-                        (entry) => _CartItemTile(
-                          entry: entry,
+                      ...state.cartItems.map((entry) => _CartItemTile(entry: entry,
                           onIncrement: () => context.read<PanditBloc>().add(UpdateSamagriQuantityEvent(itemId: entry.item.id, delta: 1)),
                           onDecrement: () => context.read<PanditBloc>().add(UpdateSamagriQuantityEvent(itemId: entry.item.id, delta: -1)),
                         ),
@@ -64,10 +62,8 @@ class PanditCartPage extends StatelessWidget {
 
                       // You'll love this too
                       if (state.recommendedSamagri.isNotEmpty) ...[
-                        const Text(
-                          "You'll love this too",
-                          style: TextStyle(
-                            fontSize: 18,
+                        const Text("You'll love this too",
+                          style: TextStyle(fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: Color(0xFF1E1E1E),
                           ),
@@ -78,12 +74,10 @@ class PanditCartPage extends StatelessWidget {
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: state.recommendedSamagri.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 12),
+                            separatorBuilder: (_, __) => const SizedBox(width: 12),
                             itemBuilder: (context, index) {
                               final item = state.recommendedSamagri[index];
-                              return _RecommendedCard(
-                                item: item,
+                              return _RecommendedCard(item: item,
                                 onFavoriteTap: () => context.read<PanditBloc>().add(ToggleSamagriFavoriteEvent(item.id)),
                                 onAddTap: () => context.read<PanditBloc>().add(UpdateSamagriQuantityEvent(itemId: item.id, delta: 1)),
                               );
@@ -92,9 +86,7 @@ class PanditCartPage extends StatelessWidget {
                         ),
                       ],
 
-                      const SizedBox(height: 24),
-
-                      // Bill Summary
+                      const SizedBox(height: 24), // Bill Summary
                       _BillSummary(state: state),
                     ],
                   );
@@ -111,9 +103,7 @@ class PanditCartPage extends StatelessWidget {
                     context.read<PanditBloc>().add(const PlaceBookingEvent());
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
-                          'Booking confirmed! ₹${state.totalPayable}',
-                        ),
+                        content: Text('Booking confirmed! ₹${state.totalPayable}'),
                         backgroundColor: const Color(0xFF4CAF50),
                       ),
                     );
@@ -154,8 +144,7 @@ class _AddressHeader extends StatelessWidget {
                 children: [
                   const Text(
                     'Greater Noida',
-                    style: TextStyle(
-                        fontSize: 15,
+                    style: TextStyle(fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFF1E1E1E)),
                   ),
@@ -202,8 +191,7 @@ class _CartItemTile extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: SizedBox(
-              width: 56,
-              height: 56,
+              width: 56, height: 56,
               child: _SamagriVisual(visualKind: item.visualKind),
             ),
           ),
@@ -224,8 +212,7 @@ class _CartItemTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   item.variant,
-                  style:
-                      const TextStyle(fontSize: 12, color: Color(0xFF9E9E9E)),
+                  style:const TextStyle(fontSize: 12, color: Color(0xFF9E9E9E)),
                 ),
                 const SizedBox(height: 4),
                 Row(
@@ -268,10 +255,8 @@ class _CartItemTile extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Text(
-                    '${entry.quantity}',
-                    style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.w700),
+                  child: Text('${entry.quantity}',
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
                 _QtyButton(
@@ -293,8 +278,7 @@ class _QtyButton extends StatelessWidget {
   final Color color;
   final VoidCallback onTap;
 
-  const _QtyButton(
-      {required this.icon, required this.color, required this.onTap});
+  const _QtyButton({required this.icon, required this.color, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -349,9 +333,8 @@ class _RecommendedCard extends StatelessWidget {
                     child: GestureDetector(
                       onTap: onFavoriteTap,
                       child: Container(
-                        width: 28,
-                        height: 28,
-                        decoration: BoxDecoration(
+                        width: 28,height: 28,
+                        decoration: BoxDecoration(  
                           color: Colors.white.withValues(alpha: 0.9),
                           shape: BoxShape.circle,
                         ),
