@@ -264,9 +264,7 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
   }
 
   @override
-  Future<List<PanditPoojaServiceModel>> getPoojaServices(
-    String? poojaFilter,
-  ) async {
+  Future<List<PanditPoojaServiceModel>> getPoojaServices(String? poojaFilter) async {
     await Future.delayed(const Duration(milliseconds: 150));
     if (poojaFilter == null || poojaFilter.isEmpty || poojaFilter == 'All') return _mockPoojaServices.map(PanditPoojaServiceModel.fromJson).toList();
     final filtered = _mockPoojaServices.where((s) => s['category'] == poojaFilter).map(PanditPoojaServiceModel.fromJson).toList();
@@ -276,21 +274,17 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
   @override
   Future<List<String>> getPoojaCategories() async {
     return const [
-      'All',
-      'Graha Shanti',
-      'Career & Vidya',
-      'Dosh Nivaran',
-      'Prosperity',
-      'Griha Pravesh',
-      'Rudrabhishek',
-      'Satyanarayan Katha',
+      'All', 'Graha Shanti',
+      'Career & Vidya','Dosh Nivaran',
+      'Prosperity','Griha Pravesh',
+      'Rudrabhishek','Satyanarayan Katha',
     ];
   }
 
   @override
   Future<List<SamagriItemModel>> getSamagriCatalog() async {
     return _mockDefaultSamagri.map((json) => SamagriItemModel.fromJson(json,isFavorite: _favoriteSamagriIds.contains(json['id']))).toList();
-  }
+  }                                                       
 
   @override
   Future<List<SamagriItemModel>> getRecommendedSamagri() async {
@@ -298,8 +292,7 @@ class PanditRemoteDataSourceImpl implements PanditRemoteDataSource {
   }
 
   @override
-  Future<PanditPoojaServiceModel> getPoojaServiceDetails( String serviceId,
-  ) async {
+  Future<PanditPoojaServiceModel> getPoojaServiceDetails(String serviceId) async {
     final found = _mockPoojaServices.firstWhere((item) => item['id'] == serviceId,orElse: () => _mockPoojaServices.first);
     return PanditPoojaServiceModel.fromJson(found);
   }
