@@ -1,132 +1,220 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hindu_pay/app/theme/app_colors.dart';
-import '../../domain/entities/home_data.dart';
 
-class PoojaSection extends StatelessWidget {
+import '../../domain/entities/home_data.dart';
+import 'home_common_widgets.dart';
+
+class PoojaSection extends StatefulWidget {
   final List<HomePooja> poojas;
 
   const PoojaSection({super.key, required this.poojas});
 
   @override
+  State<PoojaSection> createState() => _PoojaSectionState();
+}
+
+class _PoojaSectionState extends State<PoojaSection> {
+  final Set<String> _favoriteIds = {};
+  final Map<String, int> _addedCounts = {};
+
+  @override
+  void initState() {
+    super.initState();
+    for (final p in widget.poojas) {
+      if (p.isFavorite) _favoriteIds.add(p.id);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (poojas.isEmpty) return const SizedBox.shrink();
-    final primary = Theme.of(context).colorScheme.primary;
+    if (widget.poojas.isEmpty) return const SizedBox.shrink();
+
+    final cardWidth =
+        (MediaQuery.sizeOf(context).width * 0.45).clamp(162.0, 200.0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(10, 14, 10, 8),
-          child: Text('Popular Pujas',style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+        HomeSectionHeader(
+          title: 'Book Pandit Ji',
+          onActionTap: () => context.push('/main/pandits'),
         ),
-
         SizedBox(
-          height: 271,//width: 165,
+          height: 226,
           child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
-            itemCount: poojas.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemCount: widget.poojas.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
             itemBuilder: (context, index) {
-              final pooja = poojas[index];
+              final pooja = widget.poojas[index];
+              final isFav = _favoriteIds.contains(pooja.id);
+              final addedCount = _addedCounts[pooja.id] ?? 0;
 
-              return Container(
-                width: 161,height: 270,padding: EdgeInsets.only(bottom: 8),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.primaryRedLight,width: 1),
-                  // boxShadow: [BoxShadow(blurRadius: 8,//spreadRadius: 2,
-                  // offset: const Offset(0, 4),color: Colors.black.withValues(alpha: 0.12))],
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: 135,
-                      width: double.infinity,
-                      child: Image.asset(
-                        pooja.image,fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) {return Icon(Icons.auto_awesome,size: 40,color: primary);},
+              return InkWell(
+                onTap: () => context.push('/main/pandits'),
+                borderRadius: BorderRadius.circular(16),
+                child: Container(
+                  width: cardWidth,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: HomePalette.cardBorder),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.03),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
                       ),
-                    ),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [const SizedBox(height: 9),
-                          Text(
-                            pooja.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontFamily: 'Plus Jakarta Sans',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              height: 20 / 14, // 20px line-height
-                              letterSpacing: 0,
-                             ),
-                          ),
-                          Text(
-                            pooja.subName,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontFamily: 'Plus Jakarta Sans',
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              height: 16 / 12, // 20px line-height
-                              letterSpacing: 0,
-                             ),
-                          ),
-                          const SizedBox(height: 5),
-                          Row(
-                            children: [
-                              Text(
-                                '₹${pooja.price.toStringAsFixed(0)}',
-                                style: TextStyle(fontFamily: 'Plus Jakarta Sans',
-                                  fontSize: 14,color: AppColors.error,
-                                  fontWeight: FontWeight.w700,height: 20 / 14,
-                              )),SizedBox(width: 4),
-                              Text('Onwards',style: TextStyle(fontFamily: 'Plus Jakarta Sans',fontSize:12,fontWeight: FontWeight.w500,height: 16 /12,),),
-                            ],
-                          ),
-                          const SizedBox(height: 7),
+                    ],
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Stack(
+                        clipBehavior: Clip.none,
+                        children: [
                           SizedBox(
+                            height: 112,
                             width: double.infinity,
-                            height: 32,
-                            child: ElevatedButton(
-                              onPressed: () {context.push('/main/donation');},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primary,
-                                foregroundColor: Colors.white,
-                                elevation: 0,
-                                padding: EdgeInsets.zero,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(44)),
-                              ),
-                              child: const Text(
-                                'Donate Now',
-                                style: TextStyle(
-                                  fontSize: 14,height: 20 / 14,fontFamily: 'Plus Jakarta Sans', 
-                                  fontWeight: FontWeight.w600,
+                            child: Image.asset(
+                              pooja.image,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => Container(
+                                color: HomePalette.chipCream,
+                                child: const Icon(
+                                  Icons.auto_awesome_rounded,
+                                  size: 38,
+                                  color: HomePalette.saffronPrimary,
                                 ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 8,
+                            right: 8,
+                            child: HomeFavoriteButton(
+                              isFavorite: isFav,
+                              onTap: () {
+                                setState(() {
+                                  if (isFav) {
+                                    _favoriteIds.remove(pooja.id);
+                                  } else {
+                                    _favoriteIds.add(pooja.id);
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 8,
+                            right: 8,
+                            child: GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  _addedCounts[pooja.id] = addedCount + 1;
+                                });
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('${pooja.name} added'),
+                                    duration: const Duration(seconds: 1),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                width: 28,
+                                height: 28,
+                                decoration: BoxDecoration(
+                                  color: addedCount > 0
+                                      ? HomePalette.saffronPrimary
+                                      : Colors.white,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.12),
+                                      blurRadius: 6,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
+                                alignment: Alignment.center,
+                                child: addedCount > 0
+                                    ? Text(
+                                        '$addedCount',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      )
+                                    : const Icon(
+                                        Icons.add_rounded,
+                                        size: 18,
+                                        color: HomePalette.textDark,
+                                      ),
                               ),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    formatIndianRupees(pooja.price),
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      color: HomePalette.textDark,
+                                    ),
+                                  ),
+                                  if (pooja.originalPrice > pooja.price) ...[
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      formatIndianRupees(pooja.originalPrice),
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: HomePalette.textMuted,
+                                        decoration: TextDecoration.lineThrough,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                pooja.name,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: HomePalette.textDark,
+                                  height: 1.25,
+                                ),
+                              ),
+                              const Spacer(),
+                              HomeRatingRow(
+                                rating: pooja.rating,
+                                reviewCountLabel: pooja.reviewCountLabel,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
           ),
         ),
-
-        const SizedBox(height: 14),
       ],
     );
   }
