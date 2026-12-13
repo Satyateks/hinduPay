@@ -7,6 +7,10 @@ class HomePoojaModel extends HomePooja {
     required super.subName,
     required super.image,
     required super.price,
+    super.originalPrice,
+    super.rating,
+    super.reviewCountLabel,
+    super.isFavorite,
   });
 
   factory HomePoojaModel.fromJson(Map<String, dynamic> json) {
@@ -16,11 +20,15 @@ class HomePoojaModel extends HomePooja {
       subName: json['subName']?.toString() ?? '',
       image: json['image']?.toString() ?? '',
       price: _toDouble(json['price']),
+      originalPrice: _toDouble(json['original_price']),
+      rating: _toDouble(json['rating'], fallback: 4.8),
+      reviewCountLabel: json['review_count_label']?.toString() ?? '1k+',
+      isFavorite: json['is_favorite'] == true,
     );
   }
 
-  static double _toDouble(dynamic value) {
+  static double _toDouble(dynamic value, {double fallback = 0}) {
     if (value is num) return value.toDouble();
-    return double.tryParse(value?.toString() ?? '') ?? 0;
+    return double.tryParse(value?.toString() ?? '') ?? fallback;
   }
 }
