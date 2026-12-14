@@ -316,7 +316,6 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         },
       ],
     };
-
     return HomeModel.fromJson(response);
   }
 }
