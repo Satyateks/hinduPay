@@ -41,7 +41,6 @@ class HomeModel extends Home {
   }
 
   static List<T> _parseList<T>(dynamic value, T Function(dynamic item) parser) {
-    if (value is! List) return [];
-    return value.map(parser).toList();
+    if (value is! List) return []; return value.map(parser).toList();
   }
 }
