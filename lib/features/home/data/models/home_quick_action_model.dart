@@ -5,6 +5,7 @@ class HomeQuickActionModel extends HomeQuickAction {
     required super.id,
     required super.title,
     required super.icon,
+    super.route,
   });
 
   factory HomeQuickActionModel.fromJson(Map<String, dynamic> json) {
@@ -12,6 +13,7 @@ class HomeQuickActionModel extends HomeQuickAction {
       id: json['id']?.toString() ?? '',
       title: json['title']?.toString() ?? '',
       icon: json['icon']?.toString() ?? '',
+      route: json['route']?.toString() ?? '/main/upi',
     );
   }
 }
