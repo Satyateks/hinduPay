@@ -10,12 +10,10 @@ class AstrologerConsultationSection extends StatefulWidget {
   const AstrologerConsultationSection({super.key, required this.astrologers});
 
   @override
-  State<AstrologerConsultationSection> createState() =>
-      _AstrologerConsultationSectionState();
+  State<AstrologerConsultationSection> createState() =>_AstrologerConsultationSectionState();
 }
 
-class _AstrologerConsultationSectionState
-    extends State<AstrologerConsultationSection> {
+class _AstrologerConsultationSectionState extends State<AstrologerConsultationSection> {
   final Set<String> _favoriteIds = {};
 
   @override
@@ -30,10 +28,7 @@ class _AstrologerConsultationSectionState
   Widget build(BuildContext context) {
     if (widget.astrologers.isEmpty) return const SizedBox.shrink();
 
-    final cardWidth = (MediaQuery.sizeOf(context).width * 0.45).clamp(
-      162.0,
-      200.0,
-    );
+    final cardWidth =(MediaQuery.sizeOf(context).width * 0.45).clamp(162.0, 200.0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,8 +49,7 @@ class _AstrologerConsultationSectionState
               final isFav = _favoriteIds.contains(item.id);
 
               return InkWell(
-                onTap: () =>
-                    context.push('/main/astrologers/profile/${item.id}'),
+                onTap: () => context.push('/main/astrologers/profile/${item.id}'),
                 borderRadius: BorderRadius.circular(16),
                 child: Container(
                   width: cardWidth,
@@ -141,9 +135,8 @@ class _AstrologerConsultationSectionState
                                         ),
                                         decoration: BoxDecoration(
                                           color: HomePalette.chipCream,
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
                                         ),
                                         child: Text(
                                           tag,
