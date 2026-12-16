@@ -68,9 +68,8 @@ class _BankTransferPageState extends State<BankTransferPage> {
           onPressed: () => context.pop(  ),
         ),
         title: const Text('Bank Transfer',
-          style: TextStyle(
+          style: TextStyle(fontSize: 18,
             color: Color(0xFF1E1E1E),
-            fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -114,8 +113,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
                               child: Center(
                                 child: Text(
                                   ben.bankName.isNotEmpty ? ben.bankName[0] : 'B',
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: const TextStyle(color: Colors.white,
                                     fontWeight: FontWeight.w800,
                                     fontSize: 18,
                                   ),
@@ -145,9 +143,8 @@ class _BankTransferPageState extends State<BankTransferPage> {
                               ),
                             ),
 
-                            const Icon(
+                            const Icon(size: 14,
                               Icons.arrow_forward_ios_rounded,
-                              size: 14,
                               color: Color(0xFFBDBDBD),
                             ),
                           ],
@@ -187,8 +184,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                child: const Text(
-                  '+ Add Beneficiary',
+                child: const Text('+ Add Beneficiary',
                   style: TextStyle(fontSize: 15.5,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3
