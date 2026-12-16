@@ -54,7 +54,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
   void _navigateToAddBeneficiary() async {
     final result = await context.push<Beneficiary>('/upi/bank/add');
     if (result != null && mounted) {
-      setState(()=>_beneficiaries.insert(0, result));
+      setState(() => _beneficiaries.insert(0, result));
     }
   }
 
@@ -64,12 +64,18 @@ class _BankTransferPageState extends State<BankTransferPage> {
       backgroundColor: const Color(0xFFFFFDF9),
       appBar: AppBar(
         backgroundColor: const Color(0xFFFFFDF9),
-        elevation: 0, centerTitle: true,
+        elevation: 0,
+        centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF212121), size: 19),
-          onPressed: () => context.pop(  ),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Color(0xFF212121),
+            size: 19,
+          ),
+          onPressed: () => context.pop(),
         ),
-        title: const Text('Bank Transfer',
+        title: const Text(
+          'Bank Transfer',
           style: TextStyle(
             color: Color(0xFF1E1E1E),
             fontSize: 18,
@@ -105,7 +111,10 @@ class _BankTransferPageState extends State<BankTransferPage> {
                       onTap: () => _onBeneficiaryTap(ben),
                       borderRadius: BorderRadius.circular(16),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
                         child: Row(
                           children: [
                             Container(
@@ -117,7 +126,9 @@ class _BankTransferPageState extends State<BankTransferPage> {
                               ),
                               child: Center(
                                 child: Text(
-                                  ben.bankName.isNotEmpty ? ben.bankName[0] : 'B',
+                                  ben.bankName.isNotEmpty
+                                      ? ben.bankName[0]
+                                      : 'B',
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w800,
@@ -144,8 +155,9 @@ class _BankTransferPageState extends State<BankTransferPage> {
                                   const SizedBox(height: 3),
                                   Text(
                                     '${ben.bankName} - ${ben.accountNumberMasked}',
-                                    style: const TextStyle(fontSize: 12.5,
-                                      color: Color(0xFF9E9E9E)
+                                    style: const TextStyle(
+                                      fontSize: 12.5,
+                                      color: Color(0xFF9E9E9E),
                                     ),
                                   ),
                                 ],
