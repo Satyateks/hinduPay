@@ -53,9 +53,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
 
   void _navigateToAddBeneficiary() async {
     final result = await context.push<Beneficiary>('/upi/bank/add');
-    if (result != null && mounted) {
-      setState(()=>_beneficiaries.insert(0, result));
-    }
+    if (result != null && mounted) setState(()=>_beneficiaries.insert(0, result));
   }
 
   @override
@@ -94,8 +92,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.02),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
+                        blurRadius: 8, offset: const Offset(0, 2),
                       ),
                     ],
                   ),
@@ -109,8 +106,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
                         child: Row(
                           children: [
                             Container(
-                              width: 44,
-                              height: 44,
+                              width: 44, height: 44,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Color(ben.brandColor),
@@ -133,8 +129,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    ben.name,
+                                  Text(ben.name,
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w700,
@@ -142,10 +137,8 @@ class _BankTransferPageState extends State<BankTransferPage> {
                                     ),
                                   ),
                                   const SizedBox(height: 3),
-                                  Text(
-                                    '${ben.bankName} - ${ben.accountNumberMasked}',
-                                    style: const TextStyle(fontSize: 12.5,
-                                      color: Color(0xFF9E9E9E)
+                                  Text('${ben.bankName} - ${ben.accountNumberMasked}',
+                                    style: const TextStyle(fontSize: 12.5,color: Color(0xFF9E9E9E)
                                     ),
                                   ),
                                 ],
@@ -177,8 +170,7 @@ class _BankTransferPageState extends State<BankTransferPage> {
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 10,
-                  offset: const Offset(0, -3),
+                  blurRadius: 10,offset: const Offset(0, -3),
                 ),
               ],
             ),
@@ -197,10 +189,9 @@ class _BankTransferPageState extends State<BankTransferPage> {
                 ),
                 child: const Text(
                   '+ Add Beneficiary',
-                  style: TextStyle(
-                    fontSize: 15.5,
+                  style: TextStyle(fontSize: 15.5,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 0.3,
+                    letterSpacing: 0.3
                   ),
                 ),
               ),
