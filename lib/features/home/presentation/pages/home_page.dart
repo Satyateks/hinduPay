@@ -166,16 +166,6 @@ class _HomeLoadingView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            Row(
-              children:[
-                Container(width: double.infinity,
-                height: 21,
-                decoration:BoxDecoration(
-                  color: Colors.amber,
-                  borderRadius: BorderRadius.all(Radius.zero)
-                ))
-              ]
-            ),
             Container(height: 52,
               decoration: BoxDecoration(
                 color: Colors.white,
