@@ -133,14 +133,12 @@ class _HomeLoadingView extends StatelessWidget {
                 Expanded(
                   child: Container(
                     height: 44,
-                    decoration: BoxDecoration(color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)
                     ),
                   ),
                 ),
                 const SizedBox(width: 10),
-                Container(width: 42, height: 42,
-                  decoration: const BoxDecoration(color: Colors.white,shape: BoxShape.circle),
+                Container(width: 42, height: 42, decoration: const BoxDecoration(color: Colors.white,shape: BoxShape.circle),
                 ),
               ],
             ),
