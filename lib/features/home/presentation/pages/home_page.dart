@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
@@ -23,7 +22,13 @@ class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) {return BlocProvider(create: (_) => getIt<HomeBloc>()..add(const LoadHome()),child: const HomeView());}}
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<HomeBloc>()..add(const LoadHome()),
+      child: const HomeView(),
+    );
+  }
+}
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -46,12 +51,17 @@ class _HomeViewState extends State<HomeView> {
       backgroundColor: HomePalette.pageBackground,
       body: BlocBuilder<HomeBloc, HomeState>(
         builder: (context, state) {
-          if (state.status == HomeStatus.loading || state.status == HomeStatus.initial) return const _HomeLoadingView();
-          
-          if (state.status == HomeStatus.failure) return _HomeErrorView(message: state.errorMessage ?? 'Something went wrong');
+          if (state.status == HomeStatus.loading ||
+              state.status == HomeStatus.initial)
+            return const _HomeLoadingView();
+
+          if (state.status == HomeStatus.failure)
+            return _HomeErrorView(
+              message: state.errorMessage ?? 'Something went wrong',
+            );
           final Home? home = state.home;
-          if (home == null) return const _HomeErrorView(message: 'Home data not available');
-          
+          if (home == null)
+            return const _HomeErrorView(message: 'Home data not available');
 
           final filteredQuickActions = _searchQuery.isEmpty
               ? home.quickActions
@@ -59,19 +69,32 @@ class _HomeViewState extends State<HomeView> {
 
           final filteredAstrologers = _searchQuery.isEmpty
               ? home.astrologers
-              : home.astrologers.where((a) =>_matches(a.name) || a.specialties.any(_matches) || _matches(a.languages)).toList();
+              : home.astrologers
+                    .where(
+                      (a) =>
+                          _matches(a.name) ||
+                          a.specialties.any(_matches) ||
+                          _matches(a.languages),
+                    )
+                    .toList();
 
           final filteredPoojas = _searchQuery.isEmpty
               ? home.poojas
-              : home.poojas.where((p) => _matches(p.name) || _matches(p.subName)).toList();
+              : home.poojas
+                    .where((p) => _matches(p.name) || _matches(p.subName))
+                    .toList();
 
           final filteredTemples = _searchQuery.isEmpty
               ? home.temples
-              : home.temples.where((t) => _matches(t.name) || _matches(t.location)).toList();
+              : home.temples
+                    .where((t) => _matches(t.name) || _matches(t.location))
+                    .toList();
 
           final filteredCauses = _searchQuery.isEmpty
               ? home.causes
-              : home.causes.where((c) => _matches(c.title) || _matches(c.category)).toList();
+              : home.causes
+                    .where((c) => _matches(c.title) || _matches(c.category))
+                    .toList();
 
           final filteredShopCategories = _searchQuery.isEmpty
               ? home.shopCategories
@@ -83,25 +106,56 @@ class _HomeViewState extends State<HomeView> {
 
           return RefreshIndicator(
             color: HomePalette.saffronPrimary,
-            onRefresh: () async {context.read<HomeBloc>().add(const RefreshHome());},
+            onRefresh: () async {
+              context.read<HomeBloc>().add(const RefreshHome());
+            },
             child: CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
                 SliverToBoxAdapter(
                   child: HomeHeroSection(
-                    actions: filteredQuickActions.isNotEmpty ? filteredQuickActions : home.quickActions,
-                    onSearchChanged: (value)=> setState(() => _searchQuery = value.trim().toLowerCase()),
+                    actions: filteredQuickActions.isNotEmpty
+                        ? filteredQuickActions
+                        : home.quickActions,
+                    onSearchChanged: (value) => setState(
+                      () => _searchQuery = value.trim().toLowerCase(),
+                    ),
                   ),
                 ),
-                if (_searchQuery.isEmpty)SliverToBoxAdapter(child: BankAccountsSection(accounts: home.bankAccounts)),
-                if (_searchQuery.isEmpty) SliverToBoxAdapter(child: DailyHoroscopeSection(horoscope: home.dailyHoroscope)),
-                SliverToBoxAdapter(child: AstrologerConsultationSection(astrologers: filteredAstrologers)),
+                if (_searchQuery.isEmpty)
+                  SliverToBoxAdapter(
+                    child: BankAccountsSection(accounts: home.bankAccounts),
+                  ),
+                if (_searchQuery.isEmpty)
+                  SliverToBoxAdapter(
+                    child: DailyHoroscopeSection(
+                      horoscope: home.dailyHoroscope,
+                    ),
+                  ),
+                SliverToBoxAdapter(
+                  child: AstrologerConsultationSection(
+                    astrologers: filteredAstrologers,
+                  ),
+                ),
                 SliverToBoxAdapter(child: PoojaSection(poojas: filteredPoojas)),
-                SliverToBoxAdapter(child: TempleSection(temples: filteredTemples)),
-                if (_searchQuery.isEmpty)SliverToBoxAdapter(child: HomePromoBanner(banner: home.promoBanner)),
-                SliverToBoxAdapter(child: SevaDaanSection(causes: filteredCauses)),
-                SliverToBoxAdapter(child: ShopCategoriesSection(categories: filteredShopCategories)),
-                SliverToBoxAdapter(child: BestsellersSection(products: filteredBestsellers)),
+                SliverToBoxAdapter(
+                  child: TempleSection(temples: filteredTemples),
+                ),
+                if (_searchQuery.isEmpty)
+                  SliverToBoxAdapter(
+                    child: HomePromoBanner(banner: home.promoBanner),
+                  ),
+                SliverToBoxAdapter(
+                  child: SevaDaanSection(causes: filteredCauses),
+                ),
+                SliverToBoxAdapter(
+                  child: ShopCategoriesSection(
+                    categories: filteredShopCategories,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: BestsellersSection(products: filteredBestsellers),
+                ),
                 const SliverToBoxAdapter(child: HomeFooterBanner()),
                 const SliverToBoxAdapter(child: SizedBox(height: 108)),
               ],
@@ -133,12 +187,20 @@ class _HomeLoadingView extends StatelessWidget {
                 Expanded(
                   child: Container(
                     height: 44,
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24),
                     ),
                   ),
                 ),
                 const SizedBox(width: 10),
-                Container(width: 42, height: 42, decoration: const BoxDecoration(color: Colors.white,shape: BoxShape.circle),
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                  ),
                 ),
               ],
             ),
@@ -148,15 +210,27 @@ class _HomeLoadingView extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               itemCount: 8,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4, mainAxisSpacing: 14,
-                crossAxisSpacing: 12, childAspectRatio: 0.9,
+                crossAxisCount: 4,
+                mainAxisSpacing: 14,
+                crossAxisSpacing: 12,
+                childAspectRatio: 0.9,
               ),
               itemBuilder: (_, _) => Column(
-                children: [Container(width: 52,height: 52,
-                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle)),
+                children: [
+                  Container(
+                    width: 52,
+                    height: 52,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
                   const SizedBox(height: 6),
-                  Container(width: 54,height: 10,
-                    decoration: BoxDecoration(color: Colors.white,
+                  Container(
+                    width: 54,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -164,14 +238,16 @@ class _HomeLoadingView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            Container(height: 52,
+            Container(
+              height: 52,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
             const SizedBox(height: 20),
-            Container(height: 124,
+            Container(
+              height: 124,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(18),
@@ -190,7 +266,8 @@ class _HomeLoadingView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Expanded(child: Container(
+                Expanded(
+                  child: Container(
                     height: 220,
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -206,7 +283,7 @@ class _HomeLoadingView extends StatelessWidget {
     );
   }
 }
-                                                            
+
 class _HomeErrorView extends StatelessWidget {
   final String message;
 
@@ -217,19 +294,25 @@ class _HomeErrorView extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
-        child: Column(mainAxisSize: MainAxisSize.min,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline_rounded,
-              size: 48, color: HomePalette.saffronPrimary,
+            const Icon(
+              Icons.error_outline_rounded,
+              size: 48,
+              color: HomePalette.saffronPrimary,
             ),
             const SizedBox(height: 12),
-            Text(message,textAlign: TextAlign.center,
+            Text(
+              message,
+              textAlign: TextAlign.center,
               style: const TextStyle(color: HomePalette.textDark),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: ()=>context.read<HomeBloc>().add(const LoadHome()),
-              style: ElevatedButton.styleFrom(backgroundColor: HomePalette.saffronPrimary,
+              onPressed: () => context.read<HomeBloc>().add(const LoadHome()),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: HomePalette.saffronPrimary,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Retry'),
