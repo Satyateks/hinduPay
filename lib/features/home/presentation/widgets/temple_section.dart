@@ -13,10 +13,8 @@ class TempleSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (temples.isEmpty) return const SizedBox.shrink();
 
-    final cardWidth = (MediaQuery.sizeOf(context).width * 0.45).clamp(
-      162.0,
-      200.0,
-    );
+    final cardWidth =
+        (MediaQuery.sizeOf(context).width * 0.45).clamp(162.0, 200.0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
