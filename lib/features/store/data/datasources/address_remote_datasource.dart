@@ -54,8 +54,6 @@ class AddressRemoteDataSourceImpl implements AddressRemoteDataSource {
       pincode: '201301',
       type: 'Work',
     ),
-    const AddressModel(id: 'address_4',name: 'Rohit Shrma',addressLine: 'Sector 62',phone: '-9786498738',)
-    const AddressModel(id: 'address_5',name: 'virat kohali', phone: '+9184759284',)
   ];
 
   @override
@@ -70,9 +68,11 @@ class AddressRemoteDataSourceImpl implements AddressRemoteDataSource {
 
     final saved = AddressModel(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      name: address.name, phone: address.phone,
+      name: address.name,
+      phone: address.phone,
       addressLine: address.addressLine,
-      city: address.city, state: address.state,
+      city: address.city,
+      state: address.state,
       pincode: address.pincode,
       type: address.type,
       isDefault: address.isDefault || _addresses.isEmpty,
@@ -101,7 +101,7 @@ class AddressRemoteDataSourceImpl implements AddressRemoteDataSource {
   @override
   Future<AddressModel> selectAddress(String id) async {
     final index = _addresses.indexWhere((a) => a.id == id);
-    if (index == -1) throw Exception('Address not foundplease try few secound');
+    if (index == -1) throw Exception('Address not found');
     _makeDefaultLocally(id);
     return _addresses.firstWhere((a) => a.id == id);
   }
@@ -117,10 +117,9 @@ class AddressRemoteDataSourceImpl implements AddressRemoteDataSource {
         city: old.city,
         state: old.state,
         pincode: old.pincode,
-        type: old.type,       
+        type: old.type,
         isDefault: old.id == id,
       );
     }
   }
 }
-
