@@ -22,8 +22,7 @@ class HomePalette {
 
 String formatIndianRupees(double amount, {bool showDecimals = false}) {
   final formatter = NumberFormat.currency(
-    locale: 'en_IN',
-    symbol: '₹',
+    locale: 'en_IN',symbol: '₹',
     decimalDigits: showDecimals ? 2 : 0,
   );
   return formatter.format(amount);
@@ -49,8 +48,7 @@ class HomeSectionHeader extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              title,
-              maxLines: 1,
+              title, maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 fontSize: 17,
@@ -108,16 +106,14 @@ class HomeFavoriteButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 28,
-        height: 28,
+        width: 28, height: 28,
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.92),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.08),
-              blurRadius: 4,
-              offset: const Offset(0, 1),
+              blurRadius: 4,offset: const Offset(0, 1),
             ),
           ],
         ),
@@ -161,8 +157,7 @@ class HomeRatingRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 3),
-        Text(
-          '($reviewCountLabel)',
+        Text('($reviewCountLabel)',
           style: const TextStyle(
             fontSize: 11.5,
             fontWeight: FontWeight.w500,
@@ -195,8 +190,7 @@ class HomePrimaryPillButton extends StatelessWidget {
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
           backgroundColor: HomePalette.saffronPrimary,
-          foregroundColor: Colors.white,
-          elevation: 0,
+          foregroundColor: Colors.white,elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
@@ -206,8 +200,7 @@ class HomePrimaryPillButton extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: 12.5,
+          style: const TextStyle(fontSize: 12.5,
             fontWeight: FontWeight.w600,
           ),
         ),
