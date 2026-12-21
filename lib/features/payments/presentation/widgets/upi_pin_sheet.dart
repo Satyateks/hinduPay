@@ -32,10 +32,8 @@ class UpiPinSheet extends StatefulWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => UpiPinSheet(
-        title: title,
-        subtitle: subtitle,
-        amount: amount,
-        bankName: bankName,
+        title: title, subtitle: subtitle,
+        amount: amount,bankName: bankName,
         accountNumber: accountNumber,
         onPinSubmit: onPinSubmit,
       ),
@@ -47,10 +45,9 @@ class UpiPinSheet extends StatefulWidget {
 }
 
 class _UpiPinSheetState extends State<UpiPinSheet> {
-  String _pin = '';
+  String _pin = ''; String? _error;
   static const int _pinLength = 4;
   bool _isLoading = false;
-  String? _error;
 
   void _onKeyTap(String value) {
     if (_pin.length < _pinLength) {
@@ -83,22 +80,12 @@ class _UpiPinSheetState extends State<UpiPinSheet> {
     try {
       final success = await widget.onPinSubmit(_pin);
       if (!mounted) return;
-      if (success) {
-        Navigator.pop(context, true);
-      } else {
-        setState(() {
-          _isLoading = false;
-          _pin = '';
-          _error = 'Incorrect UPI PIN. Please try again.';
-        });
-      }
+      if (success) Navigator.pop(context, true);
+      else setState(() {_isLoading = false; _pin = ''; _error = 'Incorrect UPI PIN. Please try again.';});
+       
     } catch (e) {
       if (!mounted) return;
-      setState(() {
-        _isLoading = false;
-        _pin = '';
-        _error = 'Verification failed. Try again.';
-      });
+      setState(() {_isLoading = false; _pin = ''; _error = 'Verification failed. Try again.';});
     }
   }
 
@@ -112,8 +99,8 @@ class _UpiPinSheetState extends State<UpiPinSheet> {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom + 16,
       ),
-      child: SafeArea(
-        top: false,
+      child: SafeArea(left: true,
+        top: false,bottom: true,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -121,7 +108,7 @@ class _UpiPinSheetState extends State<UpiPinSheet> {
             const SizedBox(height: 12),
             Container(
               width: 44,
-              height: 4,
+              height: 4,isAntiAlias: false,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
                 borderRadius: BorderRadius.circular(10),
