@@ -21,6 +21,7 @@ class HomeCauseModel extends HomeCause {
     );
   }
 
+
   static double _toDouble(dynamic value) {
     if (value == null) return 0;
     if (value is num) return value.toDouble();
