@@ -23,7 +23,7 @@ class AmountInput extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),     
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
@@ -44,7 +44,8 @@ class AmountInput extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Text('₹',
+              const Text(
+                '₹',
                 style: TextStyle(
                   fontSize: 34,
                   fontWeight: FontWeight.w700,
@@ -55,20 +56,20 @@ class AmountInput extends StatelessWidget {
               Expanded(
                 child: TextField(
                   controller: controller,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),      
-                  inputFormatters: [    
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
                   ],
                   onChanged: onChanged,
-                  style: const TextStyle(              
-                    fontSize: 34,    
+                  style: const TextStyle(
+                    fontSize: 34,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,  
+                    letterSpacing: -0.5,
                     color: Color(0xFF1E1E1E),
                   ),
-                  decoration: const InputDecoration(  
+                  decoration: const InputDecoration(
                     hintText: '0',
-                    hintStyle: TextStyle(      
+                    hintStyle: TextStyle(
                       color: Color(0xFFBDBDBD),
                       fontWeight: FontWeight.w600,
                     ),
@@ -77,19 +78,19 @@ class AmountInput extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                   ),
                 ),
-              ), 
-            ],               
+              ),
+            ],
           ),
         ),
         if (errorText != null) ...[
           const SizedBox(height: 6),
           Text(
             errorText!,
-            style: const TextStyle(color: Colors.red, fontSize: 12),    
+            style: const TextStyle(color: Colors.red, fontSize: 12),
           ),
         ],
         const SizedBox(height: 14),
-        // Quick amount chips   
+        // Quick amount chips
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -105,16 +106,23 @@ class AmountInput extends StatelessWidget {
                   },
                   borderRadius: BorderRadius.circular(14),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                    decoration: BoxDecoration(color: const Color(0xFFFFF3EC),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF3EC),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFFFFCCAA),  
+                      border: Border.all(
+                        color: const Color(0xFFFFCCAA),
                         width: 1,
                       ),
                     ),
-                    child: Text('+thank you for comming ₹${amount.toInt()}',
-                      style: const TextStyle(fontSize: 13,
-                        fontWeight: FontWeight.w600, 
+                    child: Text(
+                      '+ ₹${amount.toInt()}',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
                         color: Color(0xFFE65100),
                       ),
                     ),
