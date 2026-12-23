@@ -5,11 +5,11 @@ import '../../domain/entities/beneficiary.dart';
 class AddBeneficiaryPage extends StatefulWidget {
   const AddBeneficiaryPage({super.key});
 
-  @override
+  @override 
   State<AddBeneficiaryPage> createState() => _AddBeneficiaryPageState();
 }
 
-class _AddBeneficiaryPageState extends State<AddBeneficiaryPage> {
+class _AddBeneficiaryPageState extends State<AddBeneficiaryPage> { 
   final _formKey = GlobalKey<FormState>();
 
   final TextEditingController _nameController = TextEditingController(text: 'Rohit Kumar');
@@ -21,20 +21,13 @@ class _AddBeneficiaryPageState extends State<AddBeneficiaryPage> {
   String _selectedAccountType = 'Savings Account';
 
   final List<String> _bankList = [
-    'Axis Bank',
-    'State Bank of India',
-    'Yes Bank',
-    'HDFC Bank',
-    'ICICI Bank',
-    'Punjab National Bank',
-    'Bank of Baroda',
-    'Kotak Mahindra Bank',
+    'Axis Bank','State Bank of India',
+    'Yes Bank', 'HDFC Bank',
+    'ICICI Bank','Punjab National Bank',
+    'Bank of Baroda','Kotak Mahindra Bank',
   ];
 
-  final List<String> _accountTypes = [
-    'Savings Account',
-    'Current Account',
-  ];
+  final List<String> _accountTypes = ['Savings Account', 'Current Account'];
 
   @override
   void dispose() {
