@@ -89,7 +89,7 @@ class AmountInput extends StatelessWidget {
             style: const TextStyle(color: Colors.red, fontSize: 12),
           ),
         ],
-        const SizedBox(height: 14),
+        const SizedBox(height: 14), 
         // Quick amount chips
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -108,7 +108,7 @@ class AmountInput extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 14,
-                      vertical: 8,
+                      vertical: 8,  
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF3EC),
@@ -119,9 +119,9 @@ class AmountInput extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      '+ ₹${amount.toInt()}',
-                      style: const TextStyle(
-                        fontSize: 13,
+                      '+ ₹${amount.toInt()}', 
+                      style: const TextStyle(   
+                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: Color(0xFFE65100),
                       ),
