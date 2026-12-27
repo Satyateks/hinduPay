@@ -30,6 +30,7 @@ dependencies:
   dartz: ^0.10.1
   speech_to_text: ^7.5.0
   mobile_scanner: ^7.5.0
+  # material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
