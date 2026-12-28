@@ -52,9 +52,9 @@ class UpiServiceIcon extends StatelessWidget {
 }
 
 /// Helper to render stylized 3D-like icons for various UPI services
-class ServiceIconGraphic extends StatelessWidget {
+class ServiceIconGraphic extends StatelessWidget {   
   final String icon;
-  // final List<Color> gradientColors;
+  // final List<Color> gradientColors; 
   final IconData? secondaryIcon;
   final Color? badgeColor;
 
@@ -65,18 +65,18 @@ class ServiceIconGraphic extends StatelessWidget {
     this.secondaryIcon,
     this.badgeColor,
   });
-
+  
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 61,height: 61,
-      child: Stack(
+      width: 61,height: 61,   
+      child: Stack( 
         alignment: Alignment.center,
         children: [
           // Gradient background container for icon
           // Container(
             // width: 56,height: 56,
-            // decoration: BoxDecoration(
+            // decoration: BoxDecoration(nm lkmlkjiojm     
             //   borderRadius: BorderRadius.circular(10),
             //   gradient: LinearGradient(begin: Alignment.topLeft,end: Alignment.bottomRight,colors: gradientColors),
             //   boxShadow: [
