@@ -357,8 +357,7 @@ class _BillRechargeSheetState extends State<BillRechargeSheet> {
               ),
               const SizedBox(height: 8),
               AmountInput(controller: _amountController,quickAmounts: const [199, 499, 799, 1499, 2999]),
-
-              const SizedBox(height: 24),
+              const SizedBox(height: 24),      
 
               // Pay Button with Loading state
               BlocBuilder<PaymentBloc, PaymentState>(
@@ -366,7 +365,7 @@ class _BillRechargeSheetState extends State<BillRechargeSheet> {
                   final isLoading = state.status == PaymentBlocStatus.loading;
                   return SizedBox(
                     width: double.infinity,
-                    height: 52,
+                    height: 52,   
                     child: ElevatedButton(
                       onPressed: isLoading ? null : () => _handlePayment(context),
                       style: ElevatedButton.styleFrom(
@@ -375,17 +374,17 @@ class _BillRechargeSheetState extends State<BillRechargeSheet> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                       child: isLoading
-                          ? const SizedBox(
-                              width: 24,height: 24,
+                          ? const SizedBox(          
+                              width: 24,height: 24,          
                               child: CircularProgressIndicator(
-                                color: Colors.white,
+                                color: Colors.white,  
                                 strokeWidth: 2.5,
                               ),
                             )
-                          : Row(
+                          : Row( 
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Icon(Icons.lock_outline, size: 18),
+                                const Icon(Icons.lock_outline, size: 18), 
                                 const SizedBox(width: 8),
                                 Text('Proceed to Pay ₹${_amountController.text}',
                                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
