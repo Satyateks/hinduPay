@@ -52,9 +52,9 @@ class UpiServiceIcon extends StatelessWidget {
 }
 
 /// Helper to render stylized 3D-like icons for various UPI services
-class ServiceIconGraphic extends StatelessWidget {   
+class ServiceIconGraphic extends StatelessWidget {
   final String icon;
-  // final List<Color> gradientColors; 
+  // final List<Color> gradientColors;
   final IconData? secondaryIcon;
   final Color? badgeColor;
 
