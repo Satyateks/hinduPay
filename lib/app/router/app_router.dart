@@ -514,15 +514,15 @@ final GoRouter appRouter = GoRouter(
                   ],
                 ),
 
-                // GoRoute(
-                //   path: 'checkout',
-                //   name: 'checkout',
-                //   builder: (context, state) {
-                //     final cart = state.extra;
-                //     if (cart is! Cart) return const Scaffold(body: Center(child: Text('Checkout details are missing. Please reopen your cart.')));
-                //     return CheckoutPage(cart: cart);
-                //   },
-                // ),
+                GoRoute(
+                  path: 'checkout',
+                  name: 'checkout',
+                  builder: (context, state) {
+                    final cart = state.extra;
+                    if (cart is! Cart) return const Scaffold(body: Center(child: Text('Checkout details are missing. Please reopen your cart.')));
+                    return CheckoutPage(cart: cart);
+                  },
+                ),
                 GoRoute(
                   path: 'wishlist',
                   name: 'wishlist',
@@ -597,7 +597,8 @@ final GoRouter appRouter = GoRouter(
               name: 'profile',
               builder: (context, state) {
                 return BlocProvider<ProfileBloc>(
-                  create: (_) => getIt<ProfileBloc>()..add(GetProfileDetailsEvent()),
+                  create: (_) =>
+                      getIt<ProfileBloc>()..add(GetProfileDetailsEvent()),
                   child: const ProfilePage(),
                 );
               },
@@ -629,7 +630,7 @@ final GoRouter appRouter = GoRouter(
                     return _PlaceholderPage(title: 'Pooja Detail: $poojaId');
                   },
                 ),
-    
+
                 GoRoute(
                   path: 'detail/:id/booking',
                   name: 'pooja-booking',
