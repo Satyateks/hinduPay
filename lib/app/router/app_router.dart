@@ -514,15 +514,15 @@ final GoRouter appRouter = GoRouter(
                   ],
                 ),
 
-                GoRoute(
-                  path: 'checkout',
-                  name: 'checkout',
-                  builder: (context, state) {
-                    final cart = state.extra;
-                    if (cart is! Cart) return const Scaffold(body: Center(child: Text('Checkout details are missing. Please reopen your cart.')));
-                    return CheckoutPage(cart: cart);
-                  },
-                ),
+                // GoRoute(
+                //   path: 'checkout',
+                //   name: 'checkout',
+                //   builder: (context, state) {
+                //     final cart = state.extra;
+                //     if (cart is! Cart) return const Scaffold(body: Center(child: Text('Checkout details are missing. Please reopen your cart.')));
+                //     return CheckoutPage(cart: cart);
+                //   },``
+                // ),
                 GoRoute(
                   path: 'wishlist',
                   name: 'wishlist',
